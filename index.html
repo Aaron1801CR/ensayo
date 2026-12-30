@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101326">
+<title>Ensayo · Entrevistas técnicas</title>
+<style>
+:root {
+  color-scheme:dark;
+  --bg:#101326;
+  --panel:#181d33;
+  --border:#2b324c;
+  --text:#f1f1fc;
+  --muted:#acb4cf;
+  --accent:#c9c2ff;
+  --brand:#b4a8ff;
+  --good:#67e2bb;
+  --warn:#ffd497;
+  --radius:17px;
+  font-family:"Segoe UI",system-ui,sans-serif;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+[hidden] {
+  display:none!important;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.5;
+}
+
+button,input,textarea {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+a {
+  color:inherit;
+}
+
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible {
+  outline:3px solid var(--accent);
+  outline-offset:4px;
+}
+
+button[disabled] {
+  cursor:default;
+}
+
+.shell {
+  width:min(1110px,100% - 48px);
+  margin-inline:auto;
+}
+
+.top {
+  border-bottom:1px solid #282e45;
+  background:#13172a;
+}
+
+.top .shell {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:69px;
+}
+
+.brand,.link {
+  border:0;
+  background:none;
+  color:var(--text);
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+}
+
+.brand {
+  font-size:21px;
+  font-weight:750;
+  letter-spacing:-.04em;
+}
+
+.logo {
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  background:#d7d0ff;
+  color:#261e50;
+  border-radius:9px;
+  font-size:20px;
+}
+
+.source {
+  color:var(--muted);
+  font-size:13px;
+  text-decoration:none;
+}
+
+.source:hover,.link:hover {
+  color:white;
+  text-decoration:underline;
+}
+
+.app {
+  padding:32px 0 48px;
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  padding:44px 42px 42px;
+  background:linear-gradient(113deg,#232349 8%,#28254d 55%,#34265d);
+  border-radius:23px;
+  border:1px solid #45406a;
+  min-height:265px;
+}
+
+.hero-copy {
+  position:relative;
+  z-index:1;
+  max-width:610px;
+}
+
+.eyebrow {
+  font-size:12px;
+  text-transform:uppercase;
+  font-weight:750;
+  letter-spacing:.12em;
+  color:var(--accent);
+  margin:0 0 9px;
+}
+
+h1,h2,h3,p {
+  margin:0;
+}
+
+h1,h2,h3 {
+  line-height:1.16;
+}
+
+h1 {
+  font-size:clamp(34px,5.4vw,63px);
+  letter-spacing:-.06em;
+  font-weight:780;
+}
+
+.hero p:not(.eyebrow) {
+  color:#d3cee8;
+  max-width:480px;
+  margin:12px 0 24px;
+  font-size:16px;
+}
+
+.primary,.secondary,.outline {
+  border:1px solid transparent;
+  border-radius:10px;
+  padding:10px 15px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:42px;
+}
+
+.primary {
+  background:#d6cfff;
+  color:#241d47;
+}
+
+.primary:hover {
+  background:#ece8ff;
+}
+
+.secondary {
+  color:var(--text);
+  background:#282e49;
+  border-color:#39415f;
+}
+
+.secondary:hover {
+  background:#343b59;
+}
+
+.outline {
+  color:var(--muted);
+  background:transparent;
+  border-color:#3c435c;
+}
+
+.outline:hover {
+  color:var(--text);
+  border-color:#b4a8ff;
+}
+
+.subtle {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.hero-art {
+  position:absolute;
+  right:20px;
+  top:50%;
+  width:385px;
+  height:246px;
+  transform:translateY(-50%);
+  pointer-events:none;
+  color:#c6b8ff;
+}
+
+.hero-art:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse,#a586ff52,transparent 68%),radial-gradient(circle,#b7a6f85c 1px,transparent 1.4px) 0 0/17px 17px;
+  mask-image:linear-gradient(90deg,transparent,#000 30%,#000 82%,transparent);
+}
+
+.orbit {
+  position:absolute;
+  border:1px solid #a793fc5c;
+  border-radius:50%;
+  inset:25px 45px;
+  transform:rotate(-24deg);
+}
+
+.orbit.two {
+  inset:30px 42px;
+  transform:rotate(23deg);
+}
+
+.tile {
+  position:absolute;
+  border:1px solid #b7a8f888;
+  background:linear-gradient(145deg,#514479,#2f2752);
+  border-radius:15px;
+  box-shadow:0 14px 35px #17112b60;
+  display:grid;
+  place-items:center;
+  font-weight:600;
+}
+
+.tile.main {
+  width:114px;
+  height:93px;
+  top:73px;
+  left:137px;
+  font-size:40px;
+  transform:rotate(-8deg);
+}
+
+.tile.small {
+  width:52px;
+  height:49px;
+  top:36px;
+  right:55px;
+  font-size:22px;
+  transform:rotate(13deg);
+  color:#83edcc;
+}
+
+.tile.third {
+  width:54px;
+  height:48px;
+  bottom:30px;
+  left:84px;
+  font-size:22px;
+  transform:rotate(-13deg);
+  color:#ffd5a2;
+}
+
+.section {
+  margin-top:30px;
+}
+
+.section-head {
+  display:flex;
+  gap:16px;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:13px;
+}
+
+.section-head h2 {
+  font-size:23px;
+  letter-spacing:-.04em;
+}
+
+.modes {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.topics {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:11px;
+}
+
+.card {
+  color:var(--text);
+  text-align:left;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  min-width:0;
+}
+
+.card:hover {
+  background:#212641;
+  border-color:#7768b5;
+}
+
+.card .body {
+  flex:1;
+  min-width:0;
+}
+
+.card strong {
+  font-size:15px;
+  display:block;
+  margin-bottom:3px;
+}
+
+.card small {
+  color:var(--muted);
+  font-size:13px;
+  display:block;
+  line-height:1.35;
+}
+
+.icon {
+  flex:none;
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  font-weight:650;
+  color:var(--accent);
+  background:#302b54;
+}
+
+.icon.violet {
+  background:#30274e;
+  color:#c9b5ff;
+}
+
+.icon.orange {
+  background:#3a2b30;
+  color:#ffc590;
+}
+
+.icon.blue {
+  background:#25344e;
+  color:#a5cbff;
+}
+
+.icon.pink {
+  background:#3d2a49;
+  color:#f0b8f9;
+}
+
+.icon.green {
+  background:#203a3c;
+  color:#9be8d1;
+}
+
+.arrow {
+  color:#ad9def;
+  align-self:center;
+}
+
+.progress-panel {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:13px;
+  padding:17px 19px;
+  background:#151a30;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  margin-top:14px;
+}
+
+.progress-panel h3 {
+  font-size:15px;
+  margin-bottom:6px;
+}
+
+.meter {
+  height:6px;
+  overflow:hidden;
+  border-radius:9px;
+  background:#303652;
+}
+
+.meter span {
+  display:block;
+  background:#b7a9ff;
+  height:100%;
+  border-radius:inherit;
+}
+
+.progress-panel .meter {
+  margin-top:9px;
+}
+
+.search {
+  color:var(--text);
+  background:#181d33;
+  border-radius:10px;
+  border:1px solid var(--border);
+  padding:8px 12px;
+  max-width:100%;
+  width:260px;
+}
+
+.results {
+  display:grid;
+  gap:8px;
+  max-height:420px;
+  overflow:auto;
+  padding:4px;
+}
+
+.results .card {
+  width:100%;
+}
+
+.filter-empty {
+  padding:12px;
+  color:var(--muted);
+}
+
+.study {
+  width:min(775px,100%);
+  margin:auto;
+}
+
+.study .return {
+  margin-bottom:20px;
+}
+
+.study-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  margin-bottom:8px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.study-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:21px;
+  padding:clamp(17px,4.5vw,32px);
+  margin-top:16px;
+}
+
+.study-card h1 {
+  font-size:clamp(23px,4vw,36px);
+  margin:6px 0 20px;
+  letter-spacing:-.037em;
+  overflow-wrap:anywhere;
+}
+
+.study-card h1:focus,.section-title:focus {
+  outline:none;
+}
+
+.choices {
+  display:grid;
+  gap:9px;
+}
+
+.choice {
+  text-align:left;
+  color:var(--text);
+  background:#202640;
+  border:1px solid #3c4463;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px;
+  border-radius:11px;
+  width:100%;
+  min-height:50px;
+}
+
+.choice:hover:not(:disabled) {
+  border-color:#b4a8ff;
+  background:#2b3151;
+}
+
+.choice b {
+  flex:none;
+  width:28px;
+  height:28px;
+  border-radius:7px;
+  background:#363e60;
+  display:grid;
+  place-items:center;
+  font-size:13px;
+}
+
+.choice.correct {
+  border-color:#70d9bb;
+  background:#20403d;
+}
+
+.choice.wrong {
+  border-color:#ebaa94;
+  background:#422e39;
+}
+
+.choice.correct b {
+  background:#23584e;
+}
+
+.choice.wrong b {
+  background:#643e49;
+}
+
+.hint,.feedback {
+  padding:13px 15px;
+  border-radius:10px;
+  margin-top:14px;
+  background:#25294a;
+  border:1px solid #42476a;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.feedback.good {
+  border-color:#3e7269;
+}
+
+.feedback.review {
+  border-color:#866141;
+}
+
+.feedback h2 {
+  font-size:16px;
+  margin-bottom:7px;
+}
+
+.feedback p {
+  font-size:14px;
+  color:#e0e4f7;
+}
+
+.feedback p.long {
+  max-height:340px;
+  overflow:auto;
+  padding-right:4px;
+}
+
+.good h2 {
+  color:var(--good);
+}
+
+.review h2 {
+  color:var(--warn);
+}
+
+.action-row {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:18px;
+  align-items:center;
+}
+
+.action-row .spacer {
+  flex:1;
+}
+
+.notes {
+  border-radius:11px;
+  background:#12172b;
+  border:1px solid #3b4262;
+  color:var(--text);
+  padding:12px;
+  min-height:92px;
+  width:100%;
+  margin-top:7px;
+  resize:vertical;
+}
+
+.summary {
+  margin-top:20px;
+}
+
+.score {
+  font-weight:750;
+  font-size:45px;
+  color:var(--accent);
+  margin:8px 0;
+}
+
+.topic-controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:17px 0;
+}
+
+.empty {
+  padding:19px 0;
+  color:var(--muted);
+}
+
+@media(max-width:880px) {
+  .hero-art {
+    right:-43px;
+    opacity:.63;
+  }
+  .hero-copy {
+    max-width:510px;
+  }
+  .card {
+    padding:13px;
+  }
+  .topics {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:650px) {
+  .shell {
+    width:calc(100% - 28px);
+  }
+  .app {
+    padding-top:20px;
+  }
+  .top .shell {
+    min-height:60px;
+  }
+  .hero {
+    padding:27px 21px;
+    min-height:0;
+  }
+  .hero-art {
+    opacity:.16;
+    right:-164px;
+  }
+  .hero p:not(.eyebrow) {
+    font-size:14px;
+  }
+  .modes {
+    grid-template-columns:1fr;
+  }
+  .section-head {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:8px;
+  }
+  .topics {
+    grid-template-columns:1fr;
+  }
+  .card {
+    align-items:center;
+  }
+  .search {
+    width:100%;
+  }
+  .progress-panel {
+    align-items:start;
+  }
+  .study .return {
+    margin-bottom:12px;
+  }
+  .study-top {
+    flex-wrap:wrap;
+  }
+  .source {
+    font-size:12px;
+  }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .card,.primary,.choice {
+    transition:background-color .15s,border-color .15s;
+  }
+}
+
+.hero h1:focus {
+  outline:none;
+}
+
+.updates-dialog {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 25px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.updates-dialog::backdrop {
+  background: #0c1023be;
+}
+
+.updates-dialog p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.updates-dialog ul {
+  padding-left: 22px;
+}
+
+.updates-dialog li {
+  margin: 9px 0;
+}
+
+.updates-dialog li span {
+  display: block;
+  color: var(--muted);
+}
+
+.updates-dialog form {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.example {
+  --ink: #c9c2ff;
+  margin: 16px 0;
+  white-space: normal;
+}
+
+.feedback .example {
+  --ink: #8ae6cf;
+  margin-bottom: 0;
+}
+
+.example figcaption {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+
+.example ol {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.example li, .example pre {
+  background: #10152a;
+  border: 1px solid #444d72;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.example li {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: 1;
+  text-align: center;
+}
+
+.example li + li::before {
+  position: absolute;
+  content: '→';
+  left: -31px;
+  width: 30px;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.example pre {
+  margin: 0;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card, .choice, .updates-dialog {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  button, .source, .search {
+    min-height: 46px;
+    touch-action: manipulation;
+  }
+
+  .source {
+    display: inline-flex;
+    align-items: center;
+    text-align: right;
+  }
+
+  .search, .notes, .choice, .feedback p {
+    font-size: 16px;
+  }
+
+  .results, .feedback p.long {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .updates-dialog {
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+  }
+
+  .app {
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .feedback, .hint {
+    scroll-margin-top: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .action-row > button, .topic-controls > button {
+    width: 100%;
+  }
+
+  .action-row .spacer {
+    display: none;
+  }
+
+  .action-row .link {
+    justify-content: center;
+  }
+
+  .progress-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .example pre {
+    padding: 9px;
+  }
+}
+
+@media (max-width: 600px) {
+  .example ol {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .example li + li::before {
+    content: '↓';
+    top: -27px;
+    left: calc(50% - 15px);
+  }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell">
+    <button class="brand" type="button" id="home" aria-label="Ensayo, inicio"><span class="logo" aria-hidden="true">↗</span>Ensayo</button>
+    
+  </div>
+</header>
+<main id="app" class="shell app"></main>
+<dialog class="updates-dialog" id="updates" aria-labelledby="updates-title" aria-describedby="updates-description">
+  <h2 id="updates-title">Novedades en la guía</h2>
+  <p id="updates-description"></p>
+  <ul id="updates-topics"></ul>
+  <form method="dialog"><button class="primary" autofocus>Entendido</button></form>
+</dialog>
+<script id="study-data" type="application/json">{"groups":[["distributed","Sistemas distribuidos","Arquitectura, consistencia y resiliencia","violet","⎇"],["retail","Retail y finanzas","Inventario, streaming y operación en tienda","orange","▦"],["backend","Backend y .NET","Diseño de APIs, C# y concurrencia","blue","⌘"],["frontend","Frontend","Rendimiento y estado en el navegador","pink","▣"],["shipping","Amazon Shipping","Tarifas, etiquetas, autenticación y tracking","green","◇"],["support","Diagnóstico y on-call","HTTP, incidentes y escalamiento","orange","⌁"],["sql","SQL y datos","Consultas, índices y consistencia","blue","▤"],["tools","Herramientas de soporte","cURL, Postman y automatización","green","›_"],["interview","Entrevista e inglés","Respuestas técnicas y método STAR","violet","◫"],["fundamentals","Fundamentos de informática","Algoritmos, POO y sistemas operativos","pink","⋈"]],"cards":[{"id":"stock","group":"retail","title":"Tres unidades, 500 compradores","question":"Quedan tres pantallas en oferta. Quinientas personas intentan comprarlas al mismo tiempo. ¿Qué harías para evitar la sobreventa?","choices":["Reserva stock con una operación atómica y registra cada reserva con un ID único.","Lee el stock al iniciar el checkout y descuéntalo al confirmar la compra.","Pon el stock en caché y deja que cada instancia actualice su copia."],"hint":"Dos solicitudes pueden leer la misma cantidad antes de que alguna escriba.","answer":"Valida y reserva stock de forma atómica. Registra la reserva y reconcilia las que expiren o cuyo pago falle. Si la persistencia ocurre por eventos, haz idempotente el consumidor para tolerar entregas duplicadas.","scenario":{"steps":["500 solicitudes","3 pantallas","¿Cuántas ventas?"]},"solution":{"language":"SQL · reserva de una unidad","text":"UPDATE inventario\nSET stock = stock - 1\nWHERE producto_id = 42 AND stock > 0;\n-- 1 fila modificada: reserva aceptada\n-- 0 filas: no se reservó la unidad"}},{"id":"offline","group":"retail","title":"La tienda pierde conexión","question":"La sucursal queda desconectada durante un pico de ventas. Las cajas deben seguir cobrando y sincronizar después. ¿Cómo conservarías las operaciones?","choices":["Guarda las ventas de forma durable en la tienda y sincronízalas con IDs estables.","Retén las ventas solo en memoria hasta que vuelva la red.","Reenvía las ventas al recuperar conexión y genera un ID nuevo cada vez."],"hint":"Imagina que la tienda reinicia una caja antes de recuperar internet.","answer":"Registra cada venta localmente con un ID estable. Al volver la red, sincroniza por lotes con un receptor idempotente y conserva los registros pendientes hasta recibir confirmación. Define cómo conciliar conflictos de inventario.","scenario":{"steps":["Venta 384","Red interrumpida","Caja reiniciada"]},"solution":{"steps":["Guardar venta 384 en disco","Reenviar con ID 384","Confirmar una sola vez"]}},{"id":"stream","group":"retail","title":"Millones de eventos por minuto","question":"Debes detectar anomalías en eventos de punto de venta con latencia subsegundo. ¿Qué diseño te da procesamiento continuo y recuperación?","choices":["Ingesta durable particionada y un procesador de streaming con estado y checkpoints.","Un trabajo nocturno que consulta la base transaccional de cada tienda.","Peticiones síncronas desde cada caja a un único proceso que guarda todo en memoria."],"hint":"Necesitas recuperar tanto la posición de lectura como el estado del detector.","answer":"Kafka puede sostener la ingesta y el replay, y Flink mantener ventanas y estado. Define la clave de partición, prueba con tráfico realista y asegura que las salidas toleren reejecuciones.","scenario":{"steps":["Miles de cajas","Eventos continuos","Alerta en menos de 1 s"]},"solution":{"steps":["Kafka por clave","Flink con estado","Alerta deduplicada"]}},{"id":"shard","group":"retail","title":"Ventas en varios países","question":"El equipo consulta miles de millones de ventas por país y tienda. Algunas tiendas concentran mucho más tráfico. ¿Cómo empezarías a elegir la clave de partición?","choices":["Prueba país + tienda con tráfico real y comprueba si las tiendas más activas necesitan subdivisión.","Particiona únicamente por país para tener pocas particiones fáciles de ubicar.","Agrupa todas las ventas del día actual en una única partición."],"hint":"Una clave alineada con tus consultas todavía puede concentrar escrituras.","answer":"País + tienda encaja con consultas que especifican ambos campos. Mide el reparto, las consultas transversales y el skew. Una tienda muy activa puede requerir otra dimensión y consultas a varias particiones.","scenario":{"steps":["México y EE. UU.","Tienda A concentra el 60 %","¿Dónde se acumula la carga?"]},"solution":{"steps":["Agrupar por país y tienda","Medir carga por partición","Subdividir tiendas saturadas"]}},{"id":"cascade","group":"distributed","title":"Una dependencia tarda 10 segundos","question":"El servicio de conversión de moneda solía responder en 50 ms. Su latencia ahora amenaza con agotar los recursos de reportes. ¿Cómo limitas el impacto?","choices":["Fija un timeout, limita la concurrencia hacia la dependencia y corta llamadas cuando acumule fallos.","Sube el timeout de todos los servicios para esperar cada conversión.","Reintenta de inmediato en cada capa hasta obtener una respuesta."],"hint":"Piensa en el presupuesto de latencia y en los recursos compartidos.","answer":"Un timeout acota la espera, un bulkhead aísla recursos y el circuit breaker evita insistir. En reportes financieros, solo degrada el resultado si puedes indicar claramente qué dato falta o está desactualizado.","scenario":{"steps":["Reportes","Conversión de moneda","50 ms → 10 s"]},"solution":{"steps":["Limitar llamadas simultáneas","Acotar la espera","Abrir el circuito ante fallos"]}},{"id":"outbox","group":"distributed","title":"La compra se guardó, el evento se perdió","question":"La base confirma una orden, pero el broker está caído cuando intentas publicar el evento. ¿Cómo evitas que la orden quede registrada sin evento recuperable?","choices":["Guarda la orden y el evento pendiente en la misma transacción y publica desde un worker.","Publica antes de guardar la orden y asume que la escritura posterior tendrá éxito.","Guarda el evento en memoria y vuelve a publicar cuando el broker regrese."],"hint":"La orden y la intención de publicar deben sobrevivir al mismo fallo.","answer":"En Transactional Outbox, el cambio de negocio y el mensaje pendiente se escriben juntos. Un worker publica después. Puede emitir duplicados si falla tras publicar, así que el consumidor necesita deduplicación.","scenario":{"steps":["Pedido guardado","Broker caído","¿Evento perdido?"]},"solution":{"steps":["Pedido + evento en una transacción","Publicación con reintentos","Consumidor idempotente"]}},{"id":"export","group":"backend","title":"Exportación de dos millones de filas","question":"Un reporte histórico tiene dos millones de filas y la API corre con memoria limitada. ¿Cómo impedirías que la exportación derribe el proceso?","choices":["Lee con cursor y escribe por lotes respetando el backpressure del destino.","Materializa todas las filas en un arreglo y conviértelo a CSV al final.","Lanza todos los lotes en paralelo y junta los resultados en memoria."],"hint":"El consumidor del archivo puede escribir más lento de lo que consulta la base.","answer":"Mantén acotados los lotes y respeta el backpressure al escribir el CSV. Si la generación puede superar los timeouts de HTTP, usa un trabajo asíncrono y entrega el archivo al finalizar.","scenario":{"language":"JavaScript · implementación actual","text":"const rows = await db.loadAll();\nconst csv = toCSV(rows);\nresponse.end(csv);"},"solution":{"steps":["Cursor de lectura","Lote limitado","Escribir y esperar capacidad"]}},{"id":"scope","group":"backend","title":"Un DbContext compartido entre solicitudes","question":"Un servicio singleton recibe un DbContext scoped en el constructor y lo usa para procesar varias peticiones concurrentes. ¿Qué corregirías?","choices":["Alinea el ciclo de vida con la petición o crea un ámbito por unidad de trabajo si es un worker.","Registra el DbContext como singleton para igualar los ciclos de vida.","Desactiva la validación de ámbitos y reutiliza el mismo contexto."],"hint":"El contexto contiene estado y no es seguro para acceso concurrente.","answer":"Un singleton no debe capturar un DbContext scoped. Usa un servicio scoped para el flujo por petición o crea y desecha un ámbito por trabajo en un proceso de fondo.","scenario":{"language":"C# · configuración actual","text":"services.AddDbContext\u003cAppDbContext>();\nservices.AddSingleton\u003cOrderService>();\n// OrderService recibe AppDbContext"},"solution":{"language":"C# · servicio por petición","text":"services.AddDbContext\u003cAppDbContext>();\nservices.AddScoped\u003cOrderService>();"}},{"id":"virtual","group":"frontend","title":"50 000 alertas en una tabla","question":"El dashboard se congela al pintar o filtrar 50 000 alertas. ¿Qué cambio aborda los dos posibles cuellos de botella?","choices":["Renderiza solo las filas visibles y mide si el filtrado necesita servidor o un Web Worker.","Agrega debounce, conservando las 50 000 filas en el DOM.","Cambia la velocidad del scroll y conserva el trabajo síncrono."],"hint":"El costo de crear nodos y el costo de calcular un filtro son distintos.","answer":"Virtualiza filas para acotar el DOM. Mide renderizado y filtrado por separado, usa debounce si es útil y mueve el cálculo pesado fuera del hilo principal o al servidor.","scenario":{"steps":["50 000 alertas","50 000 filas en el DOM","Scroll entrecortado"]},"solution":{"steps":["Filtrar fuera del hilo principal","Calcular rango visible","Renderizar solo ese rango"]}},{"id":"optimistic","group":"frontend","title":"El servidor rechaza un cambio de alerta","question":"Cambias el estado de una alerta en el tablero y la interfaz lo muestra de inmediato. El servidor rechaza la mutación. ¿Qué debe ocurrir?","choices":["Reconcilia con el estado confirmado y avisa que el cambio no se guardó.","Mantén el cambio local para que la interfaz no parpadee.","Sobrescribe el servidor automáticamente con el estado del navegador."],"hint":"La confirmación del servidor puede incluir un cambio de otro usuario.","answer":"Con una actualización optimista, conserva el contexto de la mutación y revierte o vuelve a consultar al fallar. Informa al usuario y evita sobrescribir una mutación más nueva.","scenario":{"steps":["Alerta abierta","La pantalla indica «Cerrada»","Servidor rechaza el cambio"]},"solution":{"steps":["Detectar el rechazo","Consultar estado vigente","Actualizar la vista y avisar"]}},{"id":"coverage","group":"shipping","title":"HTTP 200, pero sin tarifa","question":"Un cliente no puede comprar etiquetas para ciertos códigos postales. getRates devuelve 200. ¿Cuál es tu siguiente paso?","choices":["Inspecciona ineligibleRates e ineligibilityReasons y compara con un código postal elegible.","Da por confirmada la cobertura porque HTTP devolvió 200.","Pide rotar las credenciales antes de revisar el cuerpo de la respuesta."],"hint":"Que la consulta termine bien no garantiza que haya una tarifa elegible.","answer":"Busca la razón de inelegibilidad y verifica el alcance con un ejemplo reproducible. Si se confirma una restricción de cobertura, explica qué combinaciones sí son elegibles. Si la evidencia no encaja, reúne request IDs y escala.","scenario":{"language":"HTTP · respuesta abreviada","text":"HTTP/1.1 200 OK\n\n{\"payload\":{\"rates\":[]}}"},"solution":{"steps":["Consultar ineligibleRates","Leer ineligibilityReasons","Comparar otro código postal"]}},{"id":"expired","group":"shipping","title":"Una tarifa deja de funcionar","question":"purchaseShipment devuelve D-705 para una tarifa obtenida previamente. En el caso del documento, ¿cómo procederías?","choices":["Solicita tarifas actualizadas, revisa la nueva opción y usa su identificador.","Reenvía indefinidamente el mismo identificador con backoff.","Cambia de credenciales manteniendo la misma tarifa."],"hint":"El identificador de una tarifa tiene una vigencia.","answer":"Revisa el detalle del error. Si la tarifa expiró o dejó de ser válida, llama a getRates y selecciona una tarifa nueva. Si un intento previo quedó indeterminado, comprueba su resultado antes de iniciar otra compra.","scenario":{"language":"Registro de compra","text":"operation = purchaseShipment\nerror = D-705"},"solution":{"steps":["Consultar getRates","Confirmar nueva tarifa","Comprar con el ID vigente"]}},{"id":"duplicate-label","group":"shipping","title":"Timeout al comprar una etiqueta","question":"La petición de compra de una etiqueta agota el tiempo de espera y el resultado es desconocido. ¿Qué haces antes de reintentar?","choices":["Verifica el estado o usa la protección contra duplicados que soporte el contrato.","Repite el POST de inmediato con un identificador nuevo.","Asume que la etiqueta se compró, sin verificar la orden."],"hint":"Un timeout en el cliente puede ocurrir después de que el servidor confirme la compra.","answer":"Un timeout deja el resultado indeterminado. Comprueba si ya existe una etiqueta y solo reintenta con protección contra duplicados documentada o cuando puedas descartar que la primera solicitud surtió efecto.","scenario":{"steps":["POST de compra","Timeout","¿Se creó la etiqueta?"]},"solution":{"steps":["Consultar la orden","Si existe, recuperar etiqueta","Si falta, reintentar con protección"]}},{"id":"credentials","group":"shipping","title":"Falla de autenticación tras rotar credenciales","question":"Desde una rotación de credenciales, las peticiones de un cliente fallan. ¿Qué evidencia y verificaciones priorizas?","choices":["Pide request ID y hora; revisa ambiente, renovación del token y adopción del secreto nuevo.","Solicita el secreto nuevo completo en el ticket para pegarlo en la prueba.","Supón que toda la plataforma se cayó y escala sin verificar el alcance."],"hint":"Alguna instancia puede seguir usando el secreto anterior o un token vencido.","answer":"Localiza una petición concreta y comprueba qué instancias fallan, cómo obtienen el token y si apuntan al ambiente correcto. Reproduce de forma segura y no pidas secretos en el ticket.","scenario":{"language":"Registro · ejemplo","text":"09:00  Rotación de credenciales\n09:02  Instancia A  HTTP 200\n09:02  Instancia B  HTTP 401"},"solution":{"steps":["Localizar la solicitud","Comparar instancias y entorno","Verificar renovación del token"]}},{"id":"throttle","group":"support","title":"Oleada de HTTP 429","question":"Un cliente alcanza el límite de una API y sus workers empiezan a reintentar al mismo tiempo. ¿Qué instrucción reduce la presión?","choices":["Reduce el ritmo, respeta Retry-After cuando exista y usa backoff con jitter.","Aumenta el número de workers para vaciar la cola más rápido.","Reintenta todos los fallos cada segundo, al mismo tiempo."],"hint":"Si todos los workers esperan exactamente lo mismo, el pico vuelve.","answer":"Controla la tasa de emisión y respeta Retry-After cuando esté disponible. Usa backoff exponencial acotado con jitter y limita los intentos. Antes de reintentar escrituras, confirma su protección contra duplicados.","scenario":{"language":"HTTP","text":"HTTP/1.1 429 Too Many Requests\nRetry-After: 30"},"solution":{"steps":["Esperar al menos 30 s","Escalonar los reintentos","Limitar la tasa de envío"]}},{"id":"handoff","group":"support","title":"El caso solo falla en producción","question":"Una integración devuelve HTTP 500 para ciertos datos en producción. En sandbox la misma prueba funciona. ¿Qué haces antes de cerrar o escalar?","choices":["Compara entornos, revisa el request ID de producción e incluye evidencia y una pregunta abierta.","Cierra el caso porque sandbox respondió bien.","Escala enviando solo una captura del mensaje de error."],"hint":"La reproducción parcial es una pista: anota exactamente qué pudiste comparar.","answer":"Compara cuenta, configuración, payload saneado y límites. Correlaciona logs por request ID. Si escalas, incluye impacto, pruebas realizadas, evidencia y la pregunta técnica pendiente.","scenario":{"language":"Registro · ejemplo","text":"sandbox     200  req-27\nproducción  500  req-41"},"solution":{"steps":["Comparar entornos","Rastrear req-41","Escalar con evidencia e impacto"]}},{"id":"severity","group":"support","title":"Tres incidentes al mismo tiempo","question":"Coinciden una consulta general, una falla con alternativa y una falla que impide generar etiquetas a muchos clientes. ¿Cuál atiendes primero?","choices":["La que bloquea la operación de muchos clientes.","La que parezca técnicamente más interesante.","La consulta general, porque es la más rápida de cerrar."],"hint":"Clasifica por impacto y luego por urgencia y acuerdos de servicio.","answer":"Prioriza el bloqueo operativo, comunica el alcance y coordina el escalamiento. Sigue la definición de severidad de tu equipo y acuerda cuándo enviarás la siguiente actualización.","scenario":{"language":"Bandeja de soporte","text":"A   Consulta general\nB   Fallo con alternativa\nC   Envíos bloqueados para 80 tiendas"},"solution":{"steps":["C · Restaurar envíos","B · Revisar alternativa","A · Atender consulta"]}},{"id":"last-event","group":"sql","title":"Último evento por número de guía","question":"Una guía puede tener dos eventos con el mismo event_time. ¿Cómo seleccionas exactamente una fila por guía de manera determinista?","choices":["Usa ROW_NUMBER por guía, ordenando por event_time y un ID único como desempate.","Usa RANK por guía ordenando únicamente por event_time y toma rango 1.","Aplica TOP 1 después de ordenar toda la tabla por fecha."],"hint":"El desempate debe ser estable dentro de cada guía.","answer":"En SQL Server, usa ROW_NUMBER() OVER (PARTITION BY tracking_number ORDER BY event_time DESC, event_id DESC). Filtra rn = 1 en la consulta exterior.","scenario":{"language":"tracking_events","text":"guía    hora    event_id\nA17     10:00   41\nA17     10:00   42\nB23     09:55   18"},"solution":{"language":"SQL Server","text":"WITH ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY tracking_number\n    ORDER BY event_time DESC, event_id DESC\n  ) AS rn\n  FROM tracking_events\n)\nSELECT * FROM ranked WHERE rn = 1;"}},{"id":"duplicates","group":"sql","title":"Pedidos con etiquetas duplicadas","question":"Quieren encontrar pedidos con más de una etiqueta en la tabla labels. ¿Dónde aplicas el filtro de cantidad?","choices":["Agrupa por order_id y usa HAVING COUNT(*) > 1.","Usa WHERE COUNT(*) > 1 antes de agrupar.","Usa SELECT DISTINCT order_id y devuelve todos los pedidos."],"hint":"La cantidad solo existe después de agrupar las filas.","answer":"GROUP BY order_id forma un grupo por pedido. HAVING COUNT(*) > 1 filtra los grupos con múltiples etiquetas. WHERE puede reducir las filas antes del agrupamiento, por ejemplo, por fecha.","scenario":{"language":"labels","text":"order_id    label_id\n1001        A\n1001        B\n1002        C"},"solution":{"language":"SQL · devuelve 1001 con dos etiquetas","text":"SELECT order_id, COUNT(*) AS total\nFROM labels\nGROUP BY order_id\nHAVING COUNT(*) > 1;"}},{"id":"automate","group":"tools","title":"Revisión masiva de guías","question":"Soporte consulta manualmente el estado de cientos de guías y necesita un CSV con fallos. ¿Cómo automatizarías la tarea?","choices":["Usa timeouts, reintentos acotados para fallos transitorios y un CSV con guía y resultado.","Reintenta cualquier respuesta de error sin límite hasta obtener un 200.","Guarda los tokens de acceso junto a cada fila del CSV para reproducir."],"hint":"Un error permanente no se arregla repitiendo la misma consulta.","answer":"Clasifica respuestas, respeta los límites del proveedor y reintenta solo fallos transitorios que puedan repetirse con seguridad. Exporta datos mínimos y documenta cómo ejecutar el script.","scenario":{"steps":["300 guías","Respuestas 200, 429 y 404","Informe de fallos"]},"solution":{"steps":["Consultar con timeout","Reintentar fallos transitorios","Exportar fallos finales a CSV"]}},{"id":"arch-0-0","group":"distributed","title":"Fundamentos de Sistemas Distribuidos","question":"¿Puedes explicar qué es un sistema distribuido y cuáles son sus principales ventajas y desafíos en comparación con una arquitectura monolítica?","answer":"Un sistema distribuido es aquel cuyos componentes se ejecutan en múltiples computadoras o nodos conectados en red, los cuales se comunican y coordinan mediante el paso de mensajes.\n\n• Ventajas: Escalabilidad horizontal independiente, alta disponibilidad (si cae un nodo, los demás operan) y tolerancia a fallos.\n\n• Desafíos: Complejidad de red, consistencia de datos, latencia y dificultad para depurar.","hint":"","scenario":{"steps":["Tienda","Pedidos","Inventario"]},"solution":{"steps":["Nodos independientes","Mensajes por red","Fallos parciales posibles"]}},{"id":"arch-0-1","group":"distributed","title":"Consistencia y Tolerancia a Fallos","question":"¿Cómo manejas la consistencia de los datos, la latencia y la tolerancia a fallos cuando múltiples servicios necesitan comunicarse entre sí?","answer":"Se utilizan arquitecturas asíncronas con colas de mensajes cuando la consistencia eventual es aceptable, combinadas con políticas de reintento con backoff exponencial. Para latencia se usan cachés (Redis) y para tolerancia a fallos se implementan Circuit Breakers y tiempos de espera (timeouts) estrictos.","hint":"","scenario":{"steps":["Pedido aceptado","Inventario lento","¿Esperar?"]},"solution":{"steps":["Publicar evento","Procesar con reintentos","Conciliar estado"]}},{"id":"arch-0-2","group":"distributed","title":"Teorema CAP","question":"En el contexto del teorema CAP (Consistencia, Disponibilidad, Tolerancia a Particiones), ¿cómo tomas decisiones de diseño cuando no puedes tener los tres simultáneamente?","answer":"Ante una partición de red inevitable (P), se debe elegir entre Consistencia (C) o Disponibilidad (A). En plataformas financieras se prioriza la consistencia (CP) para evitar desajustes monetarios, mientras que en catálogos se prioriza la disponibilidad (AP) mediante consistencia eventual.","hint":"","scenario":{"steps":["Réplica A","Enlace roto","Réplica B"]},"solution":{"steps":["Partición","Exigir lectura actual","Bloquear lectura sin garantía"]}},{"id":"arch-0-3","group":"distributed","title":"Patrones de Comunicación","question":"¿Qué patrones de comunicación prefieres usar entre microservicios (ej. llamadas sincrónicas vía REST/gRPC vs. asincrónicas a través de colas de mensajes como Kafka o RabbitMQ) y por qué?","answer":"Para lecturas inmediatas y síncronas se prefiere gRPC o REST. Para flujos desacoplados donde múltiples servicios reaccionan a un evento de negocio (ej. orden pagada), se utilizan colas asíncronas como Kafka para garantizar resiliencia y desacoplamiento temporal.","hint":"","scenario":{"steps":["Pago aprobado","¿Quién espera?","Correo de confirmación"]},"solution":{"steps":["Emitir evento","Consumir en segundo plano","Enviar correo"]}},{"id":"arch-0-4","group":"distributed","title":"Bulkhead","question":"¿Qué es el patrón Bulkhead y en qué se diferencia del Circuit Breaker?","answer":"Bulkhead aísla recursos (pools de hilos, conexiones, semáforos) por dependencia, para que la lentitud de una no consuma los recursos de todas. El Circuit Breaker corta las llamadas a una dependencia que ya está fallando. Se complementan: Bulkhead limita el daño y Circuit Breaker evita seguir insistiendo. En .NET se implementan con Polly.","hint":"","scenario":{"steps":["Fotos lentas","Pool compartido","Pedidos bloqueados"]},"solution":{"steps":["Separar pools","Medir fallos","Cortar llamadas fallidas"]}},{"id":"arch-0-5","group":"distributed","title":"Trazabilidad y Monitoreo","question":"¿Cómo implementas la trazabilidad (tracing) y el monitoreo para depurar un error que ocurre a través de múltiples servicios distribuidos?","answer":"Se inyecta un identificador único de correlación (X-Correlation-ID) en las cabeceras HTTP al entrar por el API Gateway, el cual viaja por toda la cadena de llamadas y se recopila mediante herramientas de observabilidad como OpenTelemetry o Jaeger.","hint":"","scenario":{"steps":["Gateway","Pedidos","Pago 500"]},"solution":{"language":"Traza","text":"gateway trace=17 span=A\npedidos trace=17 span=B parent=A\npago    trace=17 span=C parent=B"}},{"id":"arch-0-6","group":"distributed","title":"Sincronización Temporal","question":"¿Cómo gestionas la sincronización de relojes y el ordenamiento de eventos en sistemas donde los servidores están distribuidos geográficamente?","answer":"Utilizando marcas de tiempo lógicas, vectores de versión (Vector Clocks) o delegando el ordenamiento absoluto a un nodo centralizador o particiones secuenciales en Kafka.","hint":"","scenario":{"language":"Registro","text":"A envía  12:01\nB recibe 12:00"},"solution":{"language":"Reloj lógico","text":"envío A = 5\nrecepción B = max(2, 5) + 1 = 6"}},{"id":"arch-0-7","group":"distributed","title":"Despliegues Sin Tiempo de Inactividad","question":"¿Cómo manejas los despliegues (por ejemplo, Blue-Green o Canary) para asegurar que no haya tiempo de inactividad en un entorno distribuido?","answer":"Se implementan despliegues Blue-Green (alternando entornos completos mediante un balanceador) o despliegues Canary (enviando un porcentaje mínimo de tráfico a la nueva versión para validar métricas de error y latencia antes del despliegue masivo).","hint":"","scenario":{"steps":["Versión estable","Nueva versión","¿Cómo limitar el riesgo?"]},"solution":{"steps":["Canary al 5 %","Comparar errores","Ampliar o revertir"]}},{"id":"arch-0-8","group":"distributed","title":"Idempotencia en APIs","question":"¿Podrías explicar el concepto de idempotencia en las APIs y por qué es un aspecto fundamental al comunicarse a través de la red?","answer":"Una operación es idempotente si realizarla múltiples veces produce exactamente el mismo resultado que realizarla una sola vez. Es vital en redes distribuidas para evitar duplicidad de transacciones (ej. cargos a tarjetas o duplicación de inventario) ante reintentos por fallos de red.","hint":"","scenario":{"steps":["Pago 42","Timeout","Reintento 42"]},"solution":{"steps":["Clave estable","Detectar operación previa","Devolver resultado guardado"]}},{"id":"arch-1-0","group":"retail","title":"Edge Computing y Sincronización en Tienda","question":"¿Cómo mantienes operativas las cajas si una sucursal pierde conexión y cómo sincronizas ventas e inventario al recuperarla?","answer":"Se implementa Edge Computing con una base de datos local embebida (SQLite/PostgreSQL) en cada sucursal. Las transacciones se registran localmente con UUIDs y al restablecerse la conectividad, un proceso por lotes sincroniza los datos mediante operaciones idempotentes.","hint":"","scenario":{"steps":["Venta 384","Red interrumpida","Caja reiniciada"]},"solution":{"steps":["Guardar venta 384 en disco","Reenviar con ID 384","Confirmar una sola vez"]}},{"id":"arch-1-1","group":"retail","title":"Streaming y Detección de Anomalías","question":"Tienes un motor que analiza millones de eventos de punto de venta (POS) por minuto para detectar merma o fraudes. ¿Cómo estructurías un pipeline de streaming (ej. con Apache Kafka y Flink) para procesar estas transacciones con latencia sub-segundo sin perder eventos?","answer":"Se diseña un pipeline con Apache Kafka para la ingesta particionada, Apache Flink para el procesamiento con estado en tiempo real (stateful stream processing), y Redis para consultas rápidas de patrones históricos.","hint":"","scenario":{"steps":["Miles de cajas","Eventos continuos","Alerta en menos de 1 s"]},"solution":{"steps":["Kafka por clave","Flink con estado","Alerta deduplicada"]}},{"id":"arch-1-2","group":"retail","title":"Prevención de Overselling","question":"Quedan exactamente 3 pantallas en oferta en el almacén y 500 usuarios en el e-commerce intentan comprarlas en el mismo milisegundo. ¿Cómo evitas el overselling (sobreventa) en una arquitectura distribuida sin bloquear toda la base de datos de inventario?","answer":"Se utilizan decrementos atómicos en memoria con Redis (operación DECR con scripts de Lua) para validar el stock al instante, combinados con una cola de procesamiento secuencial en Kafka para persistir la orden de forma asíncrona.","hint":"","scenario":{"steps":["500 solicitudes","3 pantallas","¿Cuántas ventas?"]},"solution":{"language":"SQL · reserva de una unidad","text":"UPDATE inventario\nSET stock = stock - 1\nWHERE producto_id = 42 AND stock > 0;\n-- 1 fila modificada: reserva aceptada\n-- 0 filas: no se reservó la unidad"}},{"id":"arch-1-3","group":"retail","title":"Sharding Multi-país","question":"Operamos en múltiples países (México, Centroamérica, EE. UU.) con diferentes monedas y husos horarios. ¿Qué estrategia de Partition Key o Sharding elegirías para distribuir una tabla de miles de millones de registros de ventas de modo que las consultas por tienda y departamento no generen hotspots (cuellos de botella en un solo nodo)?","answer":"Se utiliza una clave de partición compuesta basada en country_id + store_id, asegurando que las operaciones de una misma tienda y región residan en el mismo nodo físico.","hint":"","scenario":{"steps":["México y EE. UU.","Tienda A concentra el 60 %","¿Dónde se acumula la carga?"]},"solution":{"steps":["Agrupar por país y tienda","Medir carga por partición","Subdividir tiendas saturadas"]}},{"id":"arch-1-4","group":"retail","title":"Resiliencia ante Fallos en Cascada","question":"El servicio que calcula el equivalente en USD de las transacciones empieza a responder con una latencia de 10 segundos en lugar de 50 ms. ¿Cómo diseñas la arquitectura para que este retraso no agote los hilos (threads) de los servicios que dependen de él y termine tumbando toda la plataforma de reportes?","answer":"Implementando el patrón Circuit Breaker (con Resilience4j) con timeouts estrictos y mecanismos de Fallback que respondan con valores por defecto o estáticos si el servicio externo falla.","hint":"","scenario":{"steps":["Reportes","Conversión de moneda","50 ms → 10 s"]},"solution":{"steps":["Limitar llamadas simultáneas","Acotar la espera","Abrir el circuito ante fallos"]}},{"id":"arch-2-0","group":"backend","title":"Lenguajes, Frameworks y Diseño de APIs RESTful","question":"¿Con qué lenguajes y frameworks de backend y frontend te sientes más cómodo trabajando y cuáles son sus principales limitaciones? Describe cómo diseñarías y estructurarías una API RESTful escalable desde cero.","answer":"Experiencia sólida en Node.js, C#/.NET y Angular/Ionic. Sus limitaciones radican en la gestión del event loop en tareas pesadas de CPU para Node.js o el consumo de memoria en SPAs grandes. Una API RESTful escalable se estructura modularmente (Domain-Driven Design), utilizando versionado de rutas (/api/v1), paginación por cursores, validación estricta de payloads y códigos de estado HTTP semánticos.","hint":"","scenario":{"steps":["Cliente móvil","Listado enorme","Respuesta lenta"]},"solution":{"language":"HTTP","text":"GET /v1/orders?limit=20\nGET /v1/orders?limit=20&after=47"}},{"id":"arch-2-1","group":"backend","title":"Procesamiento por Lotes (Batch) vs. Tiempo Real","question":"Necesitamos calcular las \"ocurrencias de los últimos 90 días\" por empleado o departamento para un reporte de auditoría. ¿Cómo diseñarías el backend para que este cálculo no degrade el rendimiento de la base de datos transaccional en horario pico?","answer":"Se programan procesos workers asíncronos en horarios de bajo tráfico (batch), utilizando paginación basada en cursores para no saturar la memoria RAM ni bloquear tablas operativas.","hint":"","scenario":{"steps":["90 días de datos","Reporte por empleado","Ventas en hora pico"]},"solution":{"steps":["Lotes nocturnos","Resumen por empleado","Consultar resumen"]}},{"id":"arch-2-2","group":"backend","title":"Idempotencia en Pagos y Devoluciones","question":"Si un cajero o sistema interno envía por error dos veces la misma petición de anulación o ajuste de inventario por un parpadeo de red, ¿cómo garantizas a nivel de código y base de datos que la operación sea 100% idempotente?","answer":"Cada solicitud incluye una clave única (Idempotency-Key). El backend valida en una tabla o caché si la llave ya fue procesada; si existe, retorna el resultado previo sin volver a ejecutar la lógica de negocio.","hint":"","scenario":{"language":"HTTP","text":"POST /ajustes  ID=82\nPOST /ajustes  ID=82"},"solution":{"steps":["Clave única 82","Aplicar ajuste una vez","Reutilizar resultado"]}},{"id":"arch-2-3","group":"backend","title":"Manejo de Memoria y Grandes Volúmenes (OOM)","question":"Un director distrital solicita exportar un reporte histórico con 2 millones de registros de anomalías. ¿Cómo implementas este endpoint en el backend (usando streams, paginación por cursores o generación asíncrona) para no provocar un error de Out of Memory (OOM) en el servidor?","answer":"Se utiliza streaming de datos directo a un archivo temporal (ej. CSV con Node.js streams) y se procesa mediante cursores de base de datos para transmitir el archivo por bloques sin cargar los 2 millones de registros en la memoria RAM del servidor.","hint":"","scenario":{"language":"JavaScript · implementación actual","text":"const rows = await db.loadAll();\nconst csv = toCSV(rows);\nresponse.end(csv);"},"solution":{"steps":["Cursor de lectura","Lote limitado","Escribir y esperar capacidad"]}},{"id":"arch-2-4","group":"backend","title":"Control de Acceso Granular (RBAC / ABAC)","question":"En una herramienta interna de Walmart, el acceso depende del rol, título del puesto, país del usuario e ID de departamento. ¿Cómo diseñarías la arquitectura de autorización en tus microservicios para validar estos permisos de forma rápida y segura en cada petición?","answer":"Se implementa un modelo ABAC (Attribute-Based Access Control) evaluado en el API Gateway o mediante un servicio centralizado de políticas (ej. OPA - Open Policy Agent), inyectando los atributos del usuario firmados criptográficamente en el token JWT.","hint":"","scenario":{"language":"Perfil","text":"rol=analista\npaís=CR   departamento=12\nrecurso=departamento 19"},"solution":{"steps":["Validar identidad","Evaluar atributos","Denegar si falta permiso"]}},{"id":"arch-2-5","group":"backend","title":"Versionado y Evolución de APIs","question":"Tienes miles de terminales de mano (handhelds) en bodegas y tiendas consumiendo tu API de inventario, y no todas se actualizan al mismo tiempo. ¿Cómo manejas la retrocompatibilidad y el ciclo de vida de las versiones de la API sin romper la operación diaria en piso de venta?","answer":"Se aplica versionado explícito en la URI (/api/v2/), se mantienen contratos de API estrictos (OpenAPI/Swagger) y se implementa una estrategia de deprecación gradual con advertencias en las cabeceras HTTP (Sunset header).","hint":"","scenario":{"steps":["Terminal v1","Servidor nuevo","Campo renombrado"]},"solution":{"steps":["Mantener contrato v1","Publicar v2","Migrar y retirar v1"]}},{"id":"arch-2-6","group":"backend","title":"Elección entre Bases de Datos (SQL vs NoSQL)","question":"¿En qué escenarios elegirías utilizar una base de datos relacional (SQL) frente a una no relacional (NoSQL)?","answer":"Se usa SQL (PostgreSQL, MySQL) cuando se requiere integridad referencial estricta, transacciones ACID complejas y esquemas estructurados (ej. finanzas, inventarios). Se usa NoSQL (MongoDB, Cassandra) para datos semi-estructurados de alto volumen con esquemas flexibles y alta velocidad de escritura (ej. logs, telemetría, carritos de compra).","hint":"","scenario":{"language":"Datos","text":"transferencia: débito + crédito\ntelemetría: eventos heterogéneos"},"solution":{"language":"Decisión","text":"Transferencia → SQL transaccional\nEventos → evaluar almacén documental"}},{"id":"arch-2-7","group":"backend","title":"Optimización de Consultas y Cuellos de Botella","question":"¿Qué estrategias utilizas para optimizar consultas lentas o lidiar con cuellos de botella en la base de datos?","answer":"Análisis de planes de ejecución (EXPLAIN ANALYZE), creación estratégica de índices (B-Tree, compuestos), particionamiento de tablas grandes, normalización/desnormalización según patrones de acceso, y uso de caché intermedia con Redis.","hint":"","scenario":{"language":"SQL","text":"SELECT * FROM ventas WHERE tienda = 7"},"solution":{"steps":["Examinar plan","Probar índice en tienda","Comparar tiempos y lecturas"]}},{"id":"arch-2-8","group":"backend","title":"Transacciones ACID vs Consistencia Eventual (BASE)","question":"¿Puedes explicar la diferencia entre transacciones ACID y la consistencia eventual (modelos BASE)? ¿En qué escenarios del mundo real aplicarías cada una?","answer":"ACID garantiza atomicidad, consistencia, aislamiento y durabilidad estricta (ideal para cuentas bancarias). BASE prioriza disponibilidad y consistencia eventual, aceptando datos desincronizados temporalmente para ganar velocidad y escala masiva (ideal para redes sociales o feeds de actividad).","hint":"","scenario":{"steps":["Transferencia","Débito aplicado","Crédito falla"]},"solution":{"steps":["Transacción local","Falla el crédito","Revertir débito"]}},{"id":"arch-2-9","group":"backend","title":"Normalización vs Desnormalización","question":"¿Qué es la normalización frente a la desnormalización, y en qué escenario práctico decidirías desnormalizar deliberadamente una base de datos?","answer":"La normalización elimina redundancias dividiendo tablas. Se decide desnormalizar (duplicar datos) cuando las consultas de lectura exigen múltiples JOINs complejos en tablas masivas y se necesita optimizar el rendimiento de lectura sacrificando almacenamiento.","hint":"","scenario":{"steps":["Pedido","Cliente","Ciudad"]},"solution":{"language":"Modelo","text":"Normalizado: pedido → cliente → ciudad\nLectura optimizada: pedido + ciudad copiada"}},{"id":"arch-2-10","group":"backend","title":"Migraciones de Esquemas en Producción","question":"¿Cómo gestionas las migraciones de esquemas de bases de datos en un entorno de producción sin afectar la disponibilidad del sistema ni bloquear lecturas/escrituras críticas?","answer":"Se emplean técnicas de despliegue expandir y contraer (expand and contract). Primero se añade la nueva columna permitiendo nulos, se despliega el código que escribe en ambas, y en una fase posterior se elimina la columna antigua.","hint":"","scenario":{"steps":["Columna antigua","Clientes activos","Nuevo formato"]},"solution":{"steps":["Añadir columna","Migrar datos y lectores","Retirar la antigua"]}},{"id":"arch-2-11","group":"backend","title":"Transacciones Distribuidas (Saga vs 2PC)","question":"¿Cómo manejas una operación de negocio que requiere actualizar datos en tres microservicios distintos? ¿Prefieres el patrón Saga (coreografía vs. orquestación) o el protocolo Two-Phase Commit (2PC), y por qué?","answer":"Se prefiere el patrón Saga (preferiblemente por orquestación para mayor control) porque evita los bloqueos prolongados y la baja disponibilidad del protocolo 2PC, garantizando consistencia eventual mediante transacciones compensatorias.","hint":"","scenario":{"steps":["Stock reservado","Pago rechazado","¿Qué queda pendiente?"]},"solution":{"steps":["Saga detecta fallo","Liberar reserva","Cancelar pedido"]}},{"id":"arch-2-12","group":"backend","title":"Garantías de Entrega de Mensajes","question":"En sistemas basados en eventos o colas, ¿cuál es la diferencia entre garantías de entrega at-least-once, at-most-once y exactly-once? ¿Cómo diseñas un consumidor para lidiar con mensajes duplicados o fuera de orden?","answer":"At-most-once puede perder mensajes pero no duplicar; At-least-once reintenta hasta confirmar (puede duplicar, requiriendo consumidores idempotentes); Exactly-once garantiza procesamiento único. Los consumidores manejan mensajes fuera de orden mediante ventanas de tiempo, números de secuencia y tablas de estado.","hint":"","scenario":{"language":"Eventos","text":"recibido: 41, 43, 41, 42"},"solution":{"steps":["Descartar duplicado 41","Esperar secuencia 42","Procesar 42 y 43"]}},{"id":"arch-2-13","group":"backend","title":"Rate Limiting y Backpressure","question":"¿Cómo implementarías un sistema de Rate Limiting (límite de peticiones) distribuido o mecanismos de Backpressure para evitar que un pico de tráfico tumbe los servicios internos?","answer":"Rate Limiting distribuido con Redis (algoritmo Token Bucket o Sliding Window). El Backpressure se implementa en flujos de datos asíncronos pausando la lectura de colas o streams cuando los consumidores alcanzan el límite de su capacidad de procesamiento.","hint":"","scenario":{"steps":["Entrada 500/s","Cola creciente","Salida 100/s"]},"solution":{"steps":["Limitar admisión","Pausar lectura si se satura","Reanudar al liberar capacidad"]}},{"id":"arch-2-14","group":"backend","title":"Service Discovery y API Gateway","question":"¿Qué rol juegan el Service Discovery y el API Gateway en tu arquitectura, y cómo evitas que el Gateway se convierta en un punto único de fallo (Single Point of Failure)?","answer":"El Service Discovery localiza dinámicamente las instancias de microservicios, mientras que el API Gateway enruta el tráfico y centraliza seguridad. Para evitar que sea un SPOF, se despliegan múltiples instancias del API Gateway detrás de un balanceador de carga Anycast o DNS con alta disponibilidad.","hint":"","scenario":{"steps":["Cliente","Gateway único","Instancias dinámicas"]},"solution":{"steps":["Balanceador","Gateways redundantes","Servicio descubierto"]}},{"id":"arch-2-15","group":"backend","title":"Caché Distribuida y Problemas Críticos","question":"Al usar herramientas como Redis o Memcached a gran escala, ¿cómo previenes problemas críticos como el Cache Stampede (estampida de caché), Cache Penetration o la inconsistencia entre la base de datos y la caché?","answer":"Se previene el Cache Stampede usando bloqueos mutex o expiración probabilística anticipada (early expiration). La Cache Penetration se mitiga cacheando respuestas vacías (null caching) o con filtros Bloom. La consistencia se maneja con patrones de invalidación por eventos (cache-aside con TTL corto).","hint":"","scenario":{"steps":["Clave caduca","1000 lecturas","Base saturada"]},"solution":{"steps":["Una recarga por clave","Resto espera","Compartir valor renovado"]}},{"id":"arch-2-16","group":"backend","title":"Concurrencia, Race Conditions y Deadlocks","question":"¿Cómo manejas problemas de condiciones de carrera (race conditions), bloqueos (deadlocks) y el uso eficiente de hilos cuando miles de usuarios intentan modificar el mismo recurso simultáneamente?","answer":"Se utilizan bloqueos optimistas/pesimistas según el caso, transacciones atómicas a nivel de base de datos, y programación asíncrona no bloqueante en el backend para maximizar el uso del event loop o pool de conexiones sin saturar la CPU.","hint":"","scenario":{"steps":["A y B leen 5","Ambos suman 1","Resultado 6"]},"solution":{"language":"SQL","text":"UPDATE contador SET valor = valor + 1\n-- Dos incrementos confirmados: 7"}},{"id":"arch-2-17","group":"backend","title":"Niveles de Aislamiento en SQL","question":"¿Cuáles son los distintos niveles de aislamiento en transacciones SQL (Read Uncommitted, Read Committed, Repeatable Read, Serializable) y qué fenómenos evitan (lecturas sucias, non-repeatable reads, phantom reads)?","answer":"• Read Uncommitted: Permite lecturas sucias (dirty reads).\n\n• Read Committed: Evita lecturas sucias.\n\n• Repeatable Read: Evita lecturas sucias y lecturas no repetitivas.\n\n• Serializable: Evita todos los fenómenos, incluyendo lecturas fantasma (phantom reads), mediante bloqueos estrictos.","hint":"","scenario":{"steps":["T1 escribe sin confirmar","T2 lee","T1 revierte"]},"solution":{"steps":["Read Committed","Excluir escritura pendiente","Evitar lectura sucia"]}},{"id":"arch-2-18","group":"backend","title":"Control de Concurrencia (Pesimista vs Optimista)","question":"¿Cuál es la diferencia práctica entre el bloqueo pesimista (Pessimistic Locking) y el bloqueo optimista (Optimistic Locking), y en qué caso de uso implementarías cada uno?","answer":"El pesimista (FOR UPDATE) bloquea la fila desde el inicio de la lectura (ideal para alta contienda financiera). El optimista usa un campo de versión y valida al escribir (ideal para baja contienda).","hint":"","scenario":{"steps":["Versión 3","Dos editores","Dos escrituras"]},"solution":{"language":"SQL","text":"UPDATE docs SET version = 4, texto = 'A'\nWHERE id = 9 AND version = 3"}},{"id":"arch-2-19","group":"backend","title":"Internals de Índices (B-Tree vs LSM-Tree)","question":"¿Cómo funcionan internamente los índices tipo B-Tree frente a los LSM-Tree (usados en NoSQL como Cassandra o RocksDB), y por qué tener demasiados índices puede perjudicar el rendimiento?","answer":"B-Tree ofrece lecturas y escrituras equilibradas en disco mediante árboles balanceados (ideal para SQL). LSM-Tree optimiza escrituras masivas escribiendo primero en memoria (MemTable) y volcando a discos en archivos secuenciales (SSTables). Demasiados índices perjudican el rendimiento porque cada inserción o actualización requiere modificar múltiples estructuras de índices adicionales.","hint":"","scenario":{"steps":["Inserción","Tabla con 8 índices","Mayor latencia"]},"solution":{"steps":["Escribir fila","Actualizar índices afectados","Más trabajo por escritura"]}},{"id":"arch-2-20","group":"backend","title":"Patrones de Lectura/Escritura (CQRS)","question":"¿Has implementado alguna vez el patrón CQRS (Command Query Responsibility Segregation) para separar los modelos de lectura y escritura en bases de datos con alta demanda?","answer":"Sí, se separa el modelo de comandos (escrituras optimizadas para transacciones) del modelo de consultas (lecturas desnormalizadas u optimizadas en bases de datos de lectura o motores de búsqueda como Elasticsearch).","hint":"","scenario":{"steps":["Muchas consultas","Pocas compras","Modelo compartido"]},"solution":{"steps":["Comando de compra","Actualizar proyección","Consultar vista de lectura"]}},{"id":"arch-2-21","group":"backend","title":"Connection Pooling","question":"¿Qué pasa cuando cientos de instancias de microservicios abren conexiones directas a una base de datos relacional? ¿Cómo gestionas y dimensionas un Connection Pool para no saturar el motor de base de datos?","answer":"Si abren conexiones directas sin control, se agotan los procesos del motor de base de datos provocando caídas. Se implementa un Connection Pool dimensionado adecuadamente (usualmente calculado por la fórmula: Conexiones = (núcleos_cpu * 2) + efectismo_disco) y se apoya en herramientas como PgBouncer para multiplexar conexiones.","hint":"","scenario":{"language":"Capacidad","text":"100 instancias × 20 conexiones\nmáximo del motor = 500"},"solution":{"steps":["Reservar margen","Acotar pools por instancia","Medir espera"]}},{"id":"arch-3-0","group":"frontend","title":"Renderizado de Grandes Volúmenes de Datos (Virtualization)","question":"Un analista de prevención de pérdidas abre un dashboard que debe mostrar una tabla con 50,000 alertas de anomalías filtrables por nivel de criticidad e impacto económico. ¿Qué técnicas utilizas en el frontend (como virtualization/windowing, debouncing, Web Workers) para que la interfaz no se congele a 60 FPS?","answer":"Se implementa Virtualization / Windowing (renderizando únicamente los nodos DOM visibles en el viewport), combinado con debouncing en los campos de búsqueda y Web Workers para delegar el filtrado pesado en segundo plano sin bloquear el hilo principal.","hint":"","scenario":{"steps":["50 000 alertas","50 000 filas en el DOM","Scroll entrecortado"]},"solution":{"steps":["Filtrar fuera del hilo principal","Calcular rango visible","Renderizar solo ese rango"]}},{"id":"arch-3-1","group":"frontend","title":"Manejo de Zonas Horarias y Monedas","question":"La aplicación es usada por equipos en distintos países. ¿Cómo estandarizas en el frontend el manejo del timestamp del motor (UTC vs. hora local de la tienda) y el formateo dinámico de divisas (moneda local vs. equivalente en USD) para evitar errores de interpretación en auditorías?","answer":"Todo almacenamiento y transmisión se realiza estrictamente en formato ISO 8601 UTC. El frontend utiliza librerías estandarizadas (como Intl.DateTimeFormat y Intl.NumberFormat) para convertir y formatear dinámicamente la fecha y la divisa según la configuración regional del usuario.","hint":"","scenario":{"language":"Fecha","text":"2026-12-01T01:00:00Z\ntienda UTC−06:00"},"solution":{"language":"Hora local","text":"2026-11-30 19:00\nEl día local cambia"}},{"id":"arch-3-2","group":"frontend","title":"Estado Complejo y Optimistic UI","question":"Tienes un tablero de monitoreo donde varios investigadores distritales están revisando y cambiando el estado de alertas simultáneamente. ¿Cómo gestionas el estado en el frontend (usando herramientas como React Query, Redux, o WebSockets) y cómo aplicas Optimistic UI updates si falla la petición al servidor?","answer":"Se utiliza React Query o Redux Toolkit junto con WebSockets para la sincronización en vivo. Con Optimistic UI, la interfaz se actualiza instantáneamente antes de que el servidor responda; si la petición falla, se ejecuta un rollback automático al estado anterior y se notifica al usuario.","hint":"","scenario":{"steps":["Alerta abierta","La pantalla indica «Cerrada»","Servidor rechaza el cambio"]},"solution":{"steps":["Detectar el rechazo","Consultar estado vigente","Actualizar la vista y avisar"]}},{"id":"arch-3-3","group":"frontend","title":"Rendimiento en Redes y Hardware Limitados","question":"Muchas aplicaciones internas se ejecutan en equipos modestos dentro de las tiendas o bodegas con conexiones Wi-Fi inestables. ¿Qué estrategias de Code Splitting, Lazy Loading y manejo de caché en el navegador implementarías para que la aplicación cargue casi instantáneamente?","answer":"Se implementa Code Splitting y Lazy Loading por rutas/componentes con Webpack/Vite, almacenamiento en caché mediante Service Workers con estrategias Stale-While-Revalidate, y compresión de assets para minimizar el impacto en redes inestables.","hint":"","scenario":{"steps":["Wi-Fi lento","Descarga completa","Primera vista tardía"]},"solution":{"steps":["Cargar ruta inicial","Diferir módulos","Cachear recursos versionados"]}},{"id":"arch-3-4","group":"frontend","title":"Seguridad en el Cliente (XSS, Tokens)","question":"Dado que el sistema maneja datos sensibles de empleados (número de gafete, puesto, investigaciones internas), ¿cómo previenes filtraciones de información en el navegador (manejo seguro de tokens, evitar exposición en localStorage, protección contra XSS y limpieza de memoria al cerrar sesión)?","answer":"Se almacenan los tokens de sesión en cookies seguras de tipo HttpOnly, Secure y SameSite para mitigar ataques XSS. Se evita el uso de localStorage para datos sensibles, se sanitizan todas las entradas de usuario, y se limpian los estados globales y cachés al cerrar sesión.","hint":"","scenario":{"steps":["Comentario externo","DOM","Sesión abierta"]},"solution":{"language":"JavaScript","text":"message.textContent = userComment"}},{"id":"arch-3-5","group":"frontend","title":"Autenticación y Autorización en Microservicios (Backend)","question":"¿Cómo implementas la autenticación y autorización segura en una arquitectura de múltiples servicios (por ejemplo, usando JWT o OAuth2)?","answer":"El usuario se autentica en un servicio de identidad (IdP) que emite un token JWT firmado. El API Gateway valida el JWT en cada petición y propaga las reclamaciones (claims) y roles hacia los microservicios internos mediante cabeceras seguras.","hint":"","scenario":{"steps":["Cliente","API Gateway","Pedidos"]},"solution":{"steps":["Validar token","Comprobar permisos","Autorizar recurso concreto"]}},{"id":"arch-3-6","group":"frontend","title":"Estrategias de Caché y Service Workers","question":"¿Qué estrategias utilizas para el manejo de caché, Service Workers y la optimización de los tiempos de carga iniciales (First Paint)?","answer":"Se optimiza el First Paint precargando recursos críticos (rel=\"preload\"), eliminando JavaScript innecesario del bundle inicial y utilizando Service Workers con políticas de caché orientadas a la red para datos estáticos y dinámicos.","hint":"","scenario":{"steps":["Primera visita","Archivos pesados","Visita repetida"]},"solution":{"steps":["Priorizar CSS crítico","Cachear estáticos","Revalidar según frescura"]}},{"id":"arch-3-7","group":"frontend","title":"Pruebas y Contratos de Datos (Testing)","question":"¿Cómo estructuras tus pruebas (unitarias, de integración, E2E) para garantizar que la comunicación y los contratos de datos entre el frontend y el backend se mantengan robustos ante nuevos despliegues?","answer":"Se utiliza una pirámide de pruebas robusta: pruebas unitarias con Jest/Vitest, pruebas de contrato (Consumer-Driven Contracts con Pact) para asegurar que los cambios en APIs no rompan el frontend, y pruebas End-to-End con Playwright o Cypress.","hint":"","scenario":{"steps":["API cambia un campo","Build correcto","UI rota"]},"solution":{"steps":["Prueba unitaria","Verificar contrato","Ejecutar flujo E2E"]}},{"id":"arch-3-8","group":"frontend","title":"Arquitectura de Frontend (SSR, SSG, CSR)","question":"¿En qué casos elegirías Server-Side Rendering (SSR), Static Site Generation (SSG) o Client-Side Rendering (CSR)? ¿Cómo afecta cada uno al SEO, la carga del servidor y la experiencia del usuario?","answer":"CSR se selecciona para aplicaciones interactivas internas post-login. SSR se elige cuando el SEO y la frescura de los datos en el primer render son críticos. SSG se implementa para páginas de contenido estático de máxima velocidad.","hint":"","scenario":{"language":"Sitios","text":"Manual estable\nNoticias recientes\nPanel privado"},"solution":{"language":"Ejemplos","text":"Manual → SSG\nNoticias → SSR\nPanel → CSR"}},{"id":"arch-3-9","group":"frontend","title":"Comunicación en Tiempo Real","question":"Si necesitaras implementar notificaciones en vivo o actualizaciones en tiempo real en el frontend, ¿cuándo usarías WebSockets, Server-Sent Events (SSE) o Long Polling?","answer":"Se usan WebSockets para comunicación bidireccional de baja latencia (chat, paneles interactivos). Se usan Server-Sent Events (SSE) cuando el flujo de datos es unidireccional del servidor al cliente (notificaciones, alertas en vivo). Se evita Long Polling por su ineficiencia en redes y consumo de recursos.","hint":"","scenario":{"steps":["Chat bidireccional","¿Qué canal usar?"]},"solution":{"language":"Canales","text":"Chat ↔ WebSocket\nAvisos del servidor → SSE"}},{"id":"arch-3-10","group":"frontend","title":"Escalabilidad de Frontend (Micro-frontends)","question":"¿Tienes experiencia dividiendo una aplicación monolítica de frontend en Micro-frontends? ¿Qué ventajas e inconvenientes encontraste en la gestión de dependencias y estilos?","answer":"Los micro-frontends permiten despliegues independientes por equipos de negocio (ej. mediante Module Federation en Webpack). Sus principales inconvenientes son la duplicación de dependencias (librerías compartidas pesadas) y la gestión de conflictos de estilos CSS globales, resueltos mediante prefijos o CSS Modules.","hint":"","scenario":{"steps":["Equipo A y B","Despliegue compartido","Versiones en conflicto"]},"solution":{"steps":["Separar por dominio","Acordar dependencias","Aislar estilos"]}},{"id":"ops-1-1","group":"support","title":"HTTP y REST","question":"¿Qué significan las cinco clases de códigos de estado HTTP?","answer":"1xx son informativos, 2xx indican éxito, 3xx redirección, 4xx error del cliente y 5xx error del servidor. Los códigos están definidos en RFC 9110.","hint":"","scenario":{"language":"HTTP","text":"101  201  301  404  503"},"solution":{"language":"HTTP","text":"1xx información · 2xx éxito\n3xx redirección · 4xx cliente · 5xx servidor"}},{"id":"ops-1-2","group":"support","title":"HTTP y REST","question":"¿Diferencia entre 401 y 403?","answer":"401 significa \"no autenticado\": el servidor no sabe quién eres (token ausente, vencido o inválido). 403 significa que sí conoce tu identidad, pero no tienes acceso al recurso o acción.","hint":"","scenario":{"language":"Casos","text":"A: token vencido\nB: identidad válida sin permiso"},"solution":{"language":"HTTP","text":"A → 401 Unauthorized\nB → 403 Forbidden"}},{"id":"ops-1-3","group":"support","title":"HTTP y REST","question":"¿Diferencia entre 400 y 422?","answer":"400 es una petición mal formada o inválida (JSON roto, campo faltante). 422 es una petición con sintaxis correcta cuyos datos no se pueden procesar por reglas de negocio o de cuenta.","hint":"","scenario":{"language":"Datos","text":"A: JSON truncado\nB: JSON válido con fecha inadmisible"},"solution":{"language":"Ejemplo","text":"A → 400 Bad Request\nB → 422 Unprocessable Content"}},{"id":"ops-1-4","group":"support","title":"HTTP y REST","question":"¿Qué es un 429 y cómo debe reaccionar el cliente?","answer":"Significa demasiadas peticiones (límite excedido). El cliente debe esperar el tiempo del header Retry-After si viene; si no, usar backoff exponencial con tope y jitter, y reintentar con calma en lugar de insistir en bucle.","hint":"","scenario":{"language":"HTTP","text":"HTTP/1.1 429 Too Many Requests\nRetry-After: 30"},"solution":{"steps":["Esperar al menos 30 s","Escalonar los reintentos","Limitar la tasa de envío"]}},{"id":"ops-1-5","group":"support","title":"HTTP y REST","question":"¿Qué significan 500, 502, 503 y 504?","answer":"500: falla interna del servidor. 502: respuesta inválida de un servidor intermedio (gateway). 503: servicio no disponible, a menudo temporal. 504: el gateway agotó el tiempo esperando a otro servicio. Todos apuntan a la plataforma o a sus dependencias, y suelen ser reintentables.","hint":"","scenario":{"language":"Registro","text":"500  502  503  504"},"solution":{"language":"Diagnóstico","text":"500 interno · 502 respuesta upstream inválida\n503 indisponible · 504 espera agotada"}},{"id":"ops-1-6","group":"support","title":"HTTP y REST","question":"¿Un 5xx siempre es culpa de la plataforma?","answer":"No siempre. Un payload inesperado puede disparar un bug. Se confirma reproduciendo con un payload válido: si falla igual, es plataforma; si solo falla con ciertos datos, hay que aislar qué dato lo provoca.","hint":"","scenario":{"steps":["Un payload falla","Otros funcionan","HTTP 500"]},"solution":{"steps":["Aislar campo","Reproducir con datos válidos","Correlacionar logs"]}},{"id":"ops-1-7","group":"support","title":"HTTP y REST","question":"¿Qué hace cada método HTTP y cuáles son idempotentes?","answer":"GET lee, POST crea, PUT reemplaza, PATCH modifica parcialmente, DELETE elimina. GET, PUT y DELETE son idempotentes; POST normalmente no.","hint":"","scenario":{"language":"HTTP","text":"PUT /productos/7 dos veces\nPOST /productos dos veces"},"solution":{"language":"Efecto","text":"PUT → mismo estado solicitado\nPOST → podría crear dos recursos"}},{"id":"ops-1-8","group":"support","title":"HTTP y REST","question":"¿Qué es la idempotencia y por qué importa al comprar etiquetas?","answer":"Una operación es idempotente si repetirla deja el sistema igual que hacerla una sola vez. Un POST de compra de etiqueta puede cobrar dos veces si el cliente reintenta tras un timeout. Por eso se usan llaves de idempotencia o se verifica el estado antes de reintentar.","hint":"","scenario":{"steps":["POST de compra","Timeout","¿Se creó la etiqueta?"]},"solution":{"steps":["Consultar la orden","Si existe, recuperar etiqueta","Si falta, reintentar con protección"]}},{"id":"ops-1-9","group":"support","title":"HTTP y REST","question":"¿Qué headers revisas primero en un caso?","answer":"Authorization, Content-Type (JSON enviado como text/plain es una causa frecuente de error), Accept, los headers propios de la API y el identificador de la petición (request ID) en la respuesta.","hint":"","scenario":{"language":"HTTP","text":"POST /labels\nContent-Type: text/plain\n{\"weight\":2}"},"solution":{"language":"HTTP","text":"Content-Type: application/json\nAccept: application/json"}},{"id":"ops-1-10","group":"support","title":"HTTP y REST","question":"¿Qué es un request ID y por qué se lo pides al cliente?","answer":"Es un identificador único de cada petición. Permite encontrar exactamente esa llamada en los logs sin adivinar por hora o por cliente, y acelera el diagnóstico y el escalamiento.","hint":"","scenario":{"language":"Registro","text":"10:00:01  500  req-A\n10:00:01  200  req-B"},"solution":{"steps":["Obtener req-A","Filtrar logs","Reconstruir llamada"]}},{"id":"ops-2-1","group":"shipping","title":"Autenticación y OAuth 2.0","question":"¿Diferencia entre autenticación y autorización?","answer":"Autenticación verifica quién eres (credenciales o token válido). Autorización verifica qué puedes hacer (roles, permisos, scopes).","hint":"","scenario":{"steps":["Usuario identificado","Recurso privado","Acceso rechazado"]},"solution":{"steps":["Verificar identidad","Evaluar permiso","Decidir acceso"]}},{"id":"ops-2-2","group":"shipping","title":"Autenticación y OAuth 2.0","question":"¿Cómo funciona el flujo client credentials de OAuth 2.0?","answer":"Una aplicación (sin usuario) envía su client ID y client secret al endpoint de tokens y recibe un access token con vida limitada y un scope. Luego lo manda en cada llamada como Authorization: Bearer \u003ctoken>. RFC 6749 (sección 4.4) lo reserva para clientes confidenciales.","hint":"","scenario":{"steps":["Servicio sin usuario","Servidor de identidad","API privada"]},"solution":{"steps":["Autenticar cliente","Obtener access token","Enviar Bearer"]}},{"id":"ops-2-3","group":"shipping","title":"Autenticación y OAuth 2.0","question":"¿Qué es un scope?","answer":"Es el conjunto de permisos que el token concede. Si falta el scope requerido por un endpoint, la llamada se rechaza aunque el token sea válido.","hint":"","scenario":{"language":"Token","text":"scope=orders:read\nacción=escribir pedido"},"solution":{"steps":["Comparar permisos","Falta escritura","Rechazar operación"]}},{"id":"ops-2-4","group":"shipping","title":"Autenticación y OAuth 2.0","question":"¿Diferencia entre access token y refresh token?","answer":"El access token es de corta duración y se usa en cada llamada. El refresh token dura más y sirve para pedir nuevos access tokens sin repetir todo el proceso de autorización.","hint":"","scenario":{"steps":["Access token vencido","Sesión vigente","¿Cómo continuar?"]},"solution":{"steps":["Usar refresh token válido","Recibir access token","Llamar a la API"]}},{"id":"ops-2-5","group":"shipping","title":"Autenticación y OAuth 2.0","question":"¿Qué errores estándar define OAuth 2.0 para el endpoint de tokens?","answer":"RFC 6749 define códigos como invalid_client (falló la autenticación del cliente), invalid_grant e invalid_scope. Saber reconocerlos ayuda a interpretar respuestas de cualquier proveedor.","hint":"","scenario":{"language":"OAuth","text":"{\"error\":\"invalid_scope\"}"},"solution":{"steps":["Leer alcance solicitado","Comparar con permisos","Corregir solicitud"]}},{"id":"ops-2-6","group":"shipping","title":"Autenticación y OAuth 2.0","question":"Un cliente rotó credenciales y todo falla. ¿Qué revisas?","answer":"1. Request ID, hora y endpoint. 2) Que todos sus servicios usen el secret nuevo (suele quedar uno con el viejo). 3) Que el token se pida correctamente y devuelva lo esperado. 4) Que no haya un token en caché vencido. 5) Que use las credenciales y la URL del ambiente correcto. 6) Reproducir en sandbox y guiarlo.","hint":"","scenario":{"language":"Registro · ejemplo","text":"09:00  Rotación de credenciales\n09:02  Instancia A  HTTP 200\n09:02  Instancia B  HTTP 401"},"solution":{"steps":["Localizar la solicitud","Comparar instancias y entorno","Verificar renovación del token"]}},{"id":"ops-2-7","group":"shipping","title":"Autenticación y OAuth 2.0","question":"¿Por qué no se pide un token nuevo en cada petición?","answer":"Porque el token vive un tiempo (en el ejemplo de SP-API, una hora). Lo correcto es guardarlo en caché y renovarlo antes de que expire, evitando llamadas innecesarias y límites de peticiones.","hint":"","scenario":{"steps":["50 llamadas","50 solicitudes de token","Latencia alta"]},"solution":{"steps":["Guardar token vigente","Reutilizarlo","Renovar al expirar"]}},{"id":"ops-2-8","group":"shipping","title":"Autenticación y OAuth 2.0","question":"¿Cómo se deben guardar los secretos?","answer":"Nunca en el código ni en el repositorio. Se usan variables de entorno o un gestor de secretos, con acceso restringido y rotación periódica. Tampoco se pegan en tickets o chats.","hint":"","scenario":{"language":"Configuración","text":"API_KEY = \"\u003cvalor en el código>\""},"solution":{"language":"Python","text":"import os\napi_key = os.environ[\"API_KEY\"]"}},{"id":"ops-3-1","group":"shipping","title":"Amazon Shipping API","question":"¿Qué hace la Amazon Shipping API v2?","answer":"Permite a shippers y socios de integración pedir tarifas, comprar etiquetas, cancelar envíos y rastrear paquetes, usando JSON sobre HTTPS.","hint":"","scenario":{"steps":["Tienda","Paquete listo","Destinatario"]},"solution":{"steps":["Cotizar envío","Comprar etiqueta","Consultar seguimiento"]}},{"id":"ops-3-2","group":"shipping","title":"Amazon Shipping API","question":"¿Cuáles son las operaciones principales?","answer":"getRates (tarifas), purchaseShipment (comprar etiqueta), oneClickShipment (tarifa y compra en un paso), getTracking (seguimiento), getShipmentDocuments (etiqueta), cancelShipment, getAccessPoints, submitNdrFeedback y getAdditionalInputs.","hint":"","scenario":{"language":"Tareas","text":"Cotizar / Comprar / Rastrear"},"solution":{"language":"API","text":"getRates → purchaseShipment → getTracking"}},{"id":"ops-3-3","group":"shipping","title":"Amazon Shipping API","question":"¿Cuál es el flujo típico de una integración?","answer":"1. Obtener un access token. 2) Llamar a getRates y elegir una tarifa. 3) Comprar con purchaseShipment (o usar oneClickShipment). 4) Obtener la etiqueta con getShipmentDocuments si hace falta. 5) Rastrear con getTracking o recibir notificaciones push.","hint":"","scenario":{"steps":["Pedido listo","¿Qué llamadas?","Guía disponible"]},"solution":{"steps":["Obtener token","Elegir tarifa y comprar","Obtener etiqueta y rastrear"]}},{"id":"ops-3-4","group":"shipping","title":"Amazon Shipping API","question":"¿Qué headers exige la API?","answer":"x-amz-access-token con el token y x-amzn-shipping-business-id, que indica el negocio o marketplace (por ejemplo AmazonShipping_US, _UK, _IT, _ES o _FR). Un valor equivocado es una causa que debes descartar.","hint":"","scenario":{"language":"Solicitud","text":"token disponible\nmercado US"},"solution":{"language":"HTTP","text":"x-amz-access-token: \u003ctoken>\nx-amzn-shipping-business-id: AmazonShipping_US"}},{"id":"ops-3-5","group":"shipping","title":"Amazon Shipping API","question":"¿Cómo se obtiene el access token?","answer":"Con Login with Amazon (LWA): se usa el client ID, el client secret y un refresh token para pedir el access token al endpoint de autenticación. No es un client credentials simple, y eso cambia las causas posibles de fallo (refresh token vencido o de otra aplicación, por ejemplo).","hint":"","scenario":{"steps":["Aplicación registrada","Token vencido","Envío pendiente"]},"solution":{"steps":["Credenciales y refresh token","Login with Amazon","Nuevo access token"]}},{"id":"ops-3-6","group":"shipping","title":"Amazon Shipping API","question":"Un servicio no tiene cobertura para un código postal. ¿Cómo aparece en getRates?","answer":"Normalmente como HTTP 200 con el servicio dentro de ineligibleRates y la razón en ineligibilityReasons. Quien mira solo el código de estado puede pensar que todo funcionó. En oneClickShipment, los mismos casos llegan como 422 o 400.","hint":"","scenario":{"language":"HTTP · respuesta abreviada","text":"HTTP/1.1 200 OK\n\n{\"payload\":{\"rates\":[]}}"},"solution":{"steps":["Consultar ineligibleRates","Leer ineligibilityReasons","Comparar otro código postal"]}},{"id":"ops-3-7","group":"shipping","title":"Amazon Shipping API","question":"¿Cómo está estructurado un error de la API?","answer":"Trae code, message y details. En details aparece un identificador entre paréntesis, como (D-505). Según los ejemplos de la documentación, D se asocia a datos de entrada, S a restricciones del servicio y A a cuenta o dirección (es una lectura a partir de los casos, no una definición oficial).","hint":"","scenario":{"language":"JSON","text":"{\"code\":\"InvalidInput\",\"message\":\"…\",\"details\":\"(D-505)\"}"},"solution":{"steps":["Leer código general","Revisar mensaje","Interpretar identificador"]}},{"id":"ops-3-8","group":"shipping","title":"Amazon Shipping API","question":"¿Qué significan algunos identificadores comunes?","answer":"D-505: fecha de envío en el pasado. D-704: dirección inválida. D-705: tarifa vencida o inválida. S-301: sin cobertura o servicio no disponible. A-305 y A-306: sin servicio para la dirección del destinatario. A-303: saldo de crédito insuficiente. A-101: acceso denegado para la cuenta.","hint":"","scenario":{"language":"Registro","text":"D-505   D-705   S-301"},"solution":{"language":"Pistas","text":"Fecha de envío / Tarifa / Cobertura"}},{"id":"ops-3-9","group":"shipping","title":"Amazon Shipping API","question":"purchaseShipment falla con D-705. ¿Qué haces?","answer":"La tarifa está vencida o es inválida. Se debe pedir una tarifa nueva con getRates y volver a comprar con el nuevo identificador de tarifa.","hint":"","scenario":{"language":"Registro de compra","text":"operation = purchaseShipment\nerror = D-705"},"solution":{"steps":["Consultar getRates","Confirmar nueva tarifa","Comprar con el ID vigente"]}},{"id":"ops-3-10","group":"shipping","title":"Amazon Shipping API","question":"¿Qué código HTTP devuelve oneClickShipment con varios errores a la vez?","answer":"El arreglo errors incluye todos, pero el código HTTP refleja el de mayor prioridad: 400, luego 422, luego 500. Conviene corregir primero los errores de entrada y volver a intentar.","hint":"","scenario":{"language":"Errores","text":"400 + 422 + 500"},"solution":{"language":"Caso del banco","text":"HTTP 400 → revisar todos los errores\nCorregir primero los datos de entrada"}},{"id":"ops-3-11","group":"shipping","title":"Amazon Shipping API","question":"¿Por qué un 422 no se arregla reenviando la misma petición?","answer":"Porque indica que la petición es válida en sintaxis pero no procesable por cuenta, configuración o restricción del servicio. Hay que leer el mensaje y cambiar algo (cuenta, datos o servicio), no repetir.","hint":"","scenario":{"steps":["JSON válido","HTTP 422","Reenvío idéntico"]},"solution":{"steps":["Leer restricción","Cambiar datos o servicio","Validar otra vez"]}},{"id":"ops-3-12","group":"shipping","title":"Amazon Shipping API","question":"¿Qué límites de peticiones hay y cómo se ven?","answer":"La documentación indica una cuota por defecto de 5 peticiones por segundo para getRates. La respuesta incluye x-amzn-RateLimit-Limit. El sandbox tiene el mismo throttling que producción, así que también puede devolver 429 al probar.","hint":"","scenario":{"language":"HTTP","text":"x-amzn-RateLimit-Limit: 5"},"solution":{"steps":["Medir ritmo","Ajustar concurrencia","Gestionar 429"]}},{"id":"ops-3-13","group":"shipping","title":"Amazon Shipping API","question":"¿Cómo funciona el tracking?","answer":"getTracking recibe un carrierId (de getRates) y un trackingId (de la compra). Según el tutorial, el historial completo está disponible 45 días desde la creación del envío; después solo se devuelve el último estado. Existen notificaciones push para evitar consultar constantemente.","hint":"","scenario":{"steps":["Envío comprado","Cliente pide estado","¿Qué datos usar?"]},"solution":{"steps":["Combinar carrierId y trackingId","getTracking","Leer último estado"]}},{"id":"ops-3-14","group":"shipping","title":"Amazon Shipping API","question":"¿Qué ofrece el sandbox y cómo ayuda a un desarrollador nuevo?","answer":"Un sandbox mejorado con tarifas dinámicas, etiquetas más cercanas a producción, escenarios de error y casos límite, además de una colección de Postman y una guía de casos de prueba. Sirve para ayudar con el registro, las credenciales y las primeras pruebas sin afectar producción.","hint":"","scenario":{"steps":["Integrador nuevo","Primera compra de prueba","¿Dónde probar?"]},"solution":{"steps":["Configurar sandbox","Simular compra","Comprobar errores previstos"]}},{"id":"ops-3-15","group":"shipping","title":"Amazon Shipping API","question":"Un cliente compara textos exactos de details para decidir qué hacer. ¿Qué le recomiendas?","answer":"No hacerlo: los textos pueden cambiar y el campo code es genérico (por ejemplo InvalidInput). Mejor basarse en el identificador y en el código HTTP, y estar atento a cambios en la documentación.","hint":"","scenario":{"language":"Registro","text":"Antes: Invalid rate (D-705)\nAhora: Rate expired (D-705)"},"solution":{"steps":["Leer HTTP","Reconocer identificador","Gestionar desconocidos"]}},{"id":"ops-4-1","group":"tools","title":"cURL y Postman","question":"Escribe una petición POST con JSON y token.","answer":"Envía body.json como cuerpo de la petición. La opción -d selecciona POST y el header indica que el contenido es JSON.","hint":"","scenario":{"language":"body.json","text":"{\"orderId\":42}"},"solution":{"language":"Shell","text":"curl -i -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d @body.json \"$URL\""}},{"id":"ops-4-2","group":"tools","title":"cURL y Postman","question":"¿Para qué sirven -i, -v, -s, -o y -w?","answer":"-i muestra los headers de respuesta. -v muestra todo el detalle de la petición y la conexión (ideal para depurar). -s silencia la barra de progreso. -o guarda la respuesta en un archivo. -w imprime información al final, como el código HTTP.","hint":"","scenario":{"language":"Objetivo","text":"Ver cabeceras y guardar salida"},"solution":{"language":"Shell","text":"curl -s -i -o salida.txt -w \"%{response_code}\" \"$URL\""}},{"id":"ops-4-3","group":"tools","title":"cURL y Postman","question":"¿Cómo imprimes solo el código de estado?","answer":"curl -s -o /dev/null -w \"%{response_code}\" URL. La variable actual es response_code; http_code es el nombre anterior, aún reconocido.","hint":"","scenario":{"language":"Salida esperada","text":"200"},"solution":{"language":"Shell","text":"curl -s -o /dev/null -w \"%{response_code}\" \"$URL\""}},{"id":"ops-4-4","group":"tools","title":"cURL y Postman","question":"¿Diferencia entre -d @archivo y --data-binary @archivo?","answer":"-d @archivo lee el cuerpo de un archivo pero elimina los saltos de línea. --data-binary @archivo envía los bytes exactos.","hint":"","scenario":{"language":"archivo.txt","text":"línea 1\nlínea 2"},"solution":{"language":"Shell","text":"curl --data-binary @archivo.txt \"$URL\""}},{"id":"ops-4-5","group":"tools","title":"cURL y Postman","question":"¿Qué hacen --fail y --fail-with-body?","answer":"--fail hace que cURL termine con error en respuestas 4xx y 5xx. --fail-with-body hace lo mismo pero conserva el cuerpo de la respuesta, útil para ver el mensaje de error.","hint":"","scenario":{"steps":["HTTP 422","Script debe fallar","Conservar diagnóstico"]},"solution":{"language":"Shell","text":"curl --fail-with-body \"$URL\""}},{"id":"ops-4-6","group":"tools","title":"cURL y Postman","question":"¿Qué debes tener en cuenta al usar cURL en Windows?","answer":"En PowerShell, curl es un alias de otro comando: usa curl.exe. Las comillas dentro del JSON suelen dar problemas, así que lo más sencillo es guardar el cuerpo en un archivo y usar -d @body.json. En lugar de /dev/null, usa NUL.","hint":"","scenario":{"language":"Windows","text":"PowerShell + body.json"},"solution":{"language":"PowerShell","text":"curl.exe -H \"Content-Type: application/json\" -d \"@body.json\" $url"}},{"id":"ops-4-7","group":"tools","title":"cURL y Postman","question":"¿Qué son las collections y los environments en Postman?","answer":"Una collection agrupa peticiones relacionadas para organizarlas y compartirlas. Un environment es un grupo de variables ({{baseUrl}}, {{token}}); al cambiar de entorno, las peticiones usan los valores del entorno activo, lo que facilita alternar entre sandbox y producción.","hint":"","scenario":{"language":"Postman","text":"GET {{baseUrl}}/orders"},"solution":{"steps":["Elegir entorno","Resolver baseUrl","Ejecutar colección"]}},{"id":"ops-4-8","group":"tools","title":"cURL y Postman","question":"¿Cómo validas una respuesta automáticamente en Postman?","answer":"Añade una prueba posterior a la respuesta. Postman marcará el caso como fallido si el servidor devuelve otro estado.","hint":"","scenario":{"language":"HTTP","text":"HTTP/1.1 200 OK"},"solution":{"language":"JavaScript","text":"pm.test(\"Estado correcto\", () => {\n  pm.response.to.have.status(200);\n});"}},{"id":"ops-4-9","group":"tools","title":"cURL y Postman","question":"¿Por qué usar cURL si existe Postman?","answer":"cURL funciona en cualquier terminal o servidor, se pega fácil en un ticket y se puede automatizar en scripts. Postman es más cómodo para explorar y compartir colecciones. Un buen ingeniero de soporte usa ambos.","hint":"","scenario":{"steps":["Explorar una API","Repetir en terminal","Automatizar"]},"solution":{"steps":["Probar en Postman","Exportar a cURL","Parametrizar script"]}},{"id":"ops-5-1","group":"tools","title":"Payloads","question":"¿Diferencia entre JSON y XML?","answer":"JSON es más ligero y es el estándar de las APIs modernas. XML usa etiquetas y atributos, admite esquemas (XSD) y namespaces, y es común en integraciones empresariales antiguas.","hint":"","scenario":{"language":"Registro","text":"pedido con id 42"},"solution":{"language":"Formatos","text":"JSON  {\"id\":42}\nXML   \u003cpedido>\u003cid>42\u003c/id>\u003c/pedido>"}},{"id":"ops-5-2","group":"tools","title":"Payloads","question":"¿Cuáles son los errores de payload más comunes?","answer":"JSON mal formado (coma final, comillas sin cerrar), tipos incorrectos (\"2.5\" en lugar de 2.5), campos obligatorios ausentes, formato de fecha distinto al esperado, Content-Type incorrecto y caracteres mal codificados.","hint":"","scenario":{"language":"JSON","text":"{\"weight\":\"2.5\",}"},"solution":{"language":"JSON","text":"{\"weight\":2.5}"}},{"id":"ops-5-3","group":"tools","title":"Payloads","question":"¿Qué formato de fecha conviene usar en una API?","answer":"ISO 8601, preferiblemente en UTC (por ejemplo 2026-12-14T15:30:00Z). Evita ambigüedades de zona horaria y de orden día/mes.","hint":"","scenario":{"language":"Hora local","text":"2026-12-14 09:30 UTC−06:00"},"solution":{"language":"ISO 8601","text":"2026-12-14T15:30:00Z"}},{"id":"ops-5-4","group":"tools","title":"Payloads","question":"Un cliente envía JSON pero recibe un 415 o un error de parseo. ¿Qué sospechas?","answer":"Que el Content-Type no coincide con el cuerpo (por ejemplo, text/plain en lugar de application/json) o que el JSON está mal formado. Se verifica con curl -v y un validador de JSON.","hint":"","scenario":{"language":"HTTP","text":"POST /labels\nContent-Type: text/plain\n{\"weight\":2}"},"solution":{"language":"HTTP","text":"Content-Type: application/json\nAccept: application/json"}},{"id":"ops-5-5","group":"tools","title":"Payloads","question":"¿Cómo explicas un error de campo faltante a un cliente no técnico?","answer":"Con claridad y un ejemplo: \"La petición necesita el código postal del destinatario y no lo estamos recibiendo. Aquí tienes cómo debe verse la petición correcta\", adjuntando un fragmento de ejemplo.","hint":"","scenario":{"language":"JSON","text":"{\"city\":\"San José\"}"},"solution":{"language":"Ejemplo","text":"{\"city\":\"San José\",\"postalCode\":\"10101\"}"}},{"id":"ops-6-1","group":"support","title":"Diagnóstico y escalamiento","question":"¿Cuál es tu método para atender un caso?","answer":"1. Entender qué falla, desde cuándo y a cuántos afecta. 2) Aislar si el problema está en la petición del cliente, su configuración o la plataforma. 3) Revisar logs y métricas con el request ID. 4) Reproducir en sandbox. 5) Resolver o escalar con un resumen completo. 6) Cerrar el ciclo: confirmar con el cliente y documentar.","hint":"","scenario":{"steps":["Cliente reporta fallo","Sin causa conocida","Envíos detenidos"]},"solution":{"steps":["Medir alcance","Reproducir con evidencia","Resolver y confirmar"]}},{"id":"ops-6-2","group":"support","title":"Diagnóstico y escalamiento","question":"¿Cómo distingues si el problema es de la petición, la configuración o la plataforma?","answer":"Petición: errores 4xx de validación, payload mal formado. Configuración: fallos tras un cambio (credenciales, ambiente, URL, scopes o headers). Plataforma: 5xx en peticiones válidas que antes funcionaban, que afectan a varios clientes y se reproducen en sandbox con un payload correcto.","hint":"","scenario":{"language":"Registro","text":"09:05 cambio de ambiente\n09:06 solo un cliente falla"},"solution":{"steps":["Comparar configuración","Probar solicitud válida","Aislar el origen"]}},{"id":"ops-6-3","group":"support","title":"Diagnóstico y escalamiento","question":"¿Qué preguntas le haces al cliente al inicio?","answer":"¿Desde cuándo ocurre y qué cambió justo antes? ¿Afecta a todas las peticiones o solo a algunas? ¿Puedes compartir el request ID, la hora exacta y el payload sin secretos? ¿Ocurre en sandbox, producción o ambos? ¿Qué impacto tiene en tu operación ahora?","hint":"","scenario":{"language":"Ticket","text":"«Desde ayer no funciona»"},"solution":{"steps":["Precisar impacto","Recoger hora y request ID","Pedir ejemplo sin secretos"]}},{"id":"ops-6-4","group":"support","title":"Diagnóstico y escalamiento","question":"¿Qué lleva un buen handoff (escalamiento)?","answer":"Cuatro partes: impacto al cliente, pasos ya realizados, evidencia reunida (request IDs, horas, payloads, logs) y la pregunta abierta. Así quien lo recibe no tiene que volver a preguntar.","hint":"","scenario":{"language":"Notas","text":"12 % de envíos falla\nreq-A y req-B\nreproducido en sandbox"},"solution":{"steps":["Cuantificar impacto","Adjuntar pruebas","Plantear pregunta pendiente"]}},{"id":"ops-6-6","group":"support","title":"Diagnóstico y escalamiento","question":"¿Cómo actualizas a un cliente mientras el caso está escalado?","answer":"Con la estructura \"lo que sé, lo que no sé y lo que haré a continuación (con hora)\". Sin prometer una solución antes de tenerla y con la frecuencia que acordaste.","hint":"","scenario":{"steps":["Caso escalado","Cliente espera","Sin resolución confirmada"]},"solution":{"steps":["Comunicar hechos","Aclarar pendientes","Fijar próxima actualización"]}},{"id":"ops-6-7","group":"support","title":"Diagnóstico y escalamiento","question":"Un cliente molesto dice que lleva dos días sin respuesta. ¿Qué haces?","answer":"Reconozco el retraso sin excusas, reviso el estado real del caso, doy una actualización concreta con próximos pasos y una hora para la siguiente, y si el impacto es alto, aviso a quien corresponda para priorizarlo.","hint":"","scenario":{"steps":["48 h sin respuesta","Cliente molesto","Operación afectada"]},"solution":{"steps":["Reconocer demora","Verificar impacto","Acordar seguimiento"]}},{"id":"ops-6-8","group":"support","title":"Diagnóstico y escalamiento","question":"Las etiquetas fallan solo para algunos códigos postales. ¿Cómo lo abordas?","answer":"Sospecho primero de cobertura. Reproduzco en sandbox con getRates y esos códigos postales, reviso ineligibleRates y los identificadores (A-305, A-306, S-301). Si es cobertura, respondo qué se puede y qué no se puede enviar; si no, escalo con evidencia.","hint":"","scenario":{"language":"HTTP · respuesta abreviada","text":"HTTP/1.1 200 OK\n\n{\"payload\":{\"rates\":[]}}"},"solution":{"steps":["Consultar ineligibleRates","Leer ineligibilityReasons","Comparar otro código postal"]}},{"id":"ops-6-9","group":"support","title":"Diagnóstico y escalamiento","question":"Un cliente rotó credenciales y recibe errores de autenticación. ¿Cómo lo resuelves?","answer":"Pido request ID y hora, reviso cómo pide el token, que use el secret nuevo, el refresh token, el ambiente correcto y el header de negocio. Reproduzco el flujo en sandbox, lo guío paso a paso y documento la causa en el runbook.","hint":"","scenario":{"language":"Registro · ejemplo","text":"09:00  Rotación de credenciales\n09:02  Instancia A  HTTP 200\n09:02  Instancia B  HTTP 401"},"solution":{"steps":["Localizar la solicitud","Comparar instancias y entorno","Verificar renovación del token"]}},{"id":"ops-6-10","group":"support","title":"Diagnóstico y escalamiento","question":"Reproduces el caso en sandbox y no falla. ¿Qué haces?","answer":"Compruebo diferencias entre ambientes (datos, cuentas, configuración, límites), pido al cliente la petición exacta que falla en producción y reviso los logs de esa petición con su request ID. Si hay una diferencia legítima entre sandbox y producción, lo documento.","hint":"","scenario":{"language":"Registro · ejemplo","text":"sandbox     200  req-27\nproducción  500  req-41"},"solution":{"steps":["Comparar entornos","Rastrear req-41","Escalar con evidencia e impacto"]}},{"id":"ops-7-1","group":"sql","title":"SQL","question":"¿Qué devuelve cada tipo de JOIN?","answer":"INNER: solo las filas que coinciden en ambas tablas. LEFT: todas las de la izquierda, con NULL donde no hay coincidencia. RIGHT: lo mismo hacia la derecha. FULL: todas las filas de ambas tablas. CROSS: producto cartesiano.","hint":"","scenario":{"language":"Tablas","text":"A = {1, 2}\nB = {2, 3}"},"solution":{"language":"Claves","text":"INNER 2 · LEFT 1,2 · RIGHT 2,3\nFULL 1,2,3 · CROSS 4 pares"}},{"id":"ops-7-2","group":"sql","title":"SQL","question":"¿Diferencia entre WHERE y HAVING?","answer":"WHERE filtra filas antes de agrupar. HAVING filtra grupos después de GROUP BY, por ejemplo sobre agregados como COUNT(*) > 1.","hint":"","scenario":{"steps":["Filas de ventas","Solo pagadas","Tiendas con más de 5"]},"solution":{"language":"SQL","text":"SELECT tienda FROM ventas\nWHERE pagada = 1\nGROUP BY tienda\nHAVING COUNT(*) > 5"}},{"id":"ops-7-3","group":"sql","title":"SQL","question":"Cuenta los errores por código de estado en las últimas 24 horas.","answer":"Filtra por fecha y por estado de error antes de agrupar. Así quedan fuera los éxitos y las redirecciones.","hint":"","scenario":{"language":"Esquema","text":"api_logs(status_code, created_at)"},"solution":{"language":"SQL Server","text":"SELECT status_code, COUNT(*) AS total\nFROM api_logs\nWHERE status_code >= 400\n  AND created_at >= DATEADD(HOUR,-24,GETDATE())\nGROUP BY status_code"}},{"id":"ops-7-4","group":"sql","title":"SQL","question":"Encuentra pedidos con más de una etiqueta (posibles duplicados).","answer":"Agrupa por pedido y conserva los grupos con más de una etiqueta. Revisa si se trata de duplicados o envíos separados.","hint":"","scenario":{"language":"labels","text":"order_id    label_id\n1001        A\n1001        B\n1002        C"},"solution":{"language":"SQL · devuelve 1001 con dos etiquetas","text":"SELECT order_id, COUNT(*) AS total\nFROM labels\nGROUP BY order_id\nHAVING COUNT(*) > 1;"}},{"id":"ops-7-5","group":"sql","title":"SQL","question":"Obtén el último evento de seguimiento por número de guía.","answer":"Numera los eventos por guía, del más reciente al más antiguo. El ID único desempata eventos con la misma hora.","hint":"","scenario":{"language":"tracking_events","text":"guía    hora    event_id\nA17     10:00   41\nA17     10:00   42\nB23     09:55   18"},"solution":{"language":"SQL Server","text":"WITH ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY tracking_number\n    ORDER BY event_time DESC, event_id DESC\n  ) AS rn\n  FROM tracking_events\n)\nSELECT * FROM ranked WHERE rn = 1;"}},{"id":"ops-7-6","group":"sql","title":"SQL","question":"Calcula el porcentaje de fallos por cliente en la última semana.","answer":"Para A hay dos fallos de cuatro llamadas (50 %). Para B hay cero de dos (0 %). Multiplicar por 100.0 evita la división entera.","hint":"","scenario":{"language":"Estados por cliente","text":"A: 200 200 500 404\nB: 200 200"},"solution":{"language":"SQL Server","text":"SELECT customer_id,\n       COUNT(*) AS total,\n       SUM(CASE WHEN status_code >= 400 THEN 1 ELSE 0 END) AS fallos,\n       CAST(100.0 * SUM(CASE WHEN status_code >= 400 THEN 1 ELSE 0 END)\n/ COUNT(*) AS DECIMAL(5,2)) AS pct_fallos\nFROM api_logs\nWHERE created_at >= DATEADD(DAY, -7, GETDATE())\nGROUP BY customer_id\nORDER BY pct_fallos DESC;"}},{"id":"ops-7-7","group":"sql","title":"SQL","question":"¿Diferencia entre ROW_NUMBER, RANK y DENSE_RANK?","answer":"ROW_NUMBER numera todas las filas de forma secuencial, incluso con empates. RANK da el mismo número a los empates y deja huecos (1, 2, 2, 4). DENSE_RANK da el mismo número a los empates sin huecos (1, 2, 2, 3).","hint":"","scenario":{"language":"Puntos","text":"90 80 80 70"},"solution":{"language":"Ranking","text":"ROW_NUMBER  1 2 3 4\nRANK        1 2 2 4\nDENSE_RANK  1 2 2 3"}},{"id":"ops-7-8","group":"sql","title":"SQL","question":"¿Qué es una CTE y para qué sirve?","answer":"Una expresión de tabla común (WITH nombre AS (...)) es una consulta con nombre que hace más legible una consulta compleja y permite reutilizar un resultado intermedio dentro de la misma consulta.","hint":"","scenario":{"steps":["Obtener totales","Filtrar duplicados"]},"solution":{"language":"SQL","text":"WITH totals AS (\n  SELECT order_id, COUNT(*) AS n\n  FROM labels GROUP BY order_id\n)\nSELECT * FROM totals WHERE n > 1"}},{"id":"ops-7-9","group":"sql","title":"SQL","question":"Una consulta es lenta. ¿Cómo la investigas?","answer":"Revisar el plan de ejecución para detectar scans completos, ordenamientos costosos o estimaciones erróneas; verificar que existan índices adecuados para los filtros y joins; evitar funciones sobre columnas en el WHERE; y reducir las columnas devueltas. Medir antes y después de cada cambio.","hint":"","scenario":{"language":"SQL","text":"WHERE YEAR(created_at) = 2026"},"solution":{"language":"SQL","text":"WHERE created_at >= '20260101'\n  AND created_at \u003c '20270101'"}},{"id":"ops-8-1","group":"support","title":"Operación y on-call","question":"¿Cómo se define la severidad de un incidente?","answer":"Por el impacto, no por lo difícil que sea el problema. Sev 1: muchos clientes no pueden operar, respuesta inmediata. Sev 2: impacto alto en un cliente importante o una función clave. Sev 3: impacto menor o con alternativa. Sev 4: consulta sin impacto operativo. Los niveles exactos los define cada empresa.","hint":"","scenario":{"steps":["Incidente A: un usuario","Incidente B: todas las tiendas"]},"solution":{"steps":["Medir alcance","Evaluar alternativas","Aplicar matriz de severidad"]}},{"id":"ops-8-2","group":"support","title":"Operación y on-call","question":"¿Qué métricas miras para evaluar la salud de una API?","answer":"Tasa de error, latencia (p50, p95 y p99), volumen de peticiones y disponibilidad. Los percentiles altos revelan problemas que el promedio esconde.","hint":"","scenario":{"language":"Latencia","text":"media 90 ms · p99 4200 ms"},"solution":{"steps":["Identificar cola lenta","Segmentar por endpoint","Correlacionar con errores"]}},{"id":"ops-8-3","group":"support","title":"Operación y on-call","question":"¿Qué lleva un buen runbook?","answer":"Título, síntomas, impacto, pasos de diagnóstico, resolución, cuándo escalar y a quién, y referencias. Debe poder seguirlo alguien que no resolvió el caso antes.","hint":"","scenario":{"steps":["Alerta recurrente","Guardia nueva","¿Cómo proceder?"]},"solution":{"steps":["Síntomas e impacto","Diagnóstico y resolución","Criterios de escalamiento"]}},{"id":"ops-8-4","group":"support","title":"Operación y on-call","question":"¿Qué es un análisis post-incidente?","answer":"Una revisión de qué pasó, por qué, cómo se detectó y qué acciones evitarán que se repita, sin buscar culpables. En Amazon se llama Correction of Error (COE).","hint":"","scenario":{"language":"Caída 09","text":"00>Detección 09:20>Recuperación 09:35"},"solution":{"steps":["Reconstruir cronología","Analizar demora","Asignar mejoras"]}},{"id":"ops-8-5","group":"support","title":"Operación y on-call","question":"¿Cómo te preparas para estar on-call?","answer":"Tengo acceso a las herramientas, dashboards y runbooks; conozco la ruta de escalamiento y los contactos; reviso incidentes recientes; y al terminar el turno dejo notas claras para quien sigue. Priorizo por impacto y escalo temprano los casos críticos.","hint":"","scenario":{"steps":["Cambio de turno","Alerta pendiente","Responsable nuevo"]},"solution":{"steps":["Comprobar accesos","Revisar incidentes","Confirmar traspaso"]}},{"id":"ops-8-6","group":"support","title":"Operación y on-call","question":"Tienes varios casos abiertos. ¿Cómo priorizas?","answer":"Primero el impacto (cuántos clientes y qué tan crítico es para su operación), luego la urgencia y los plazos acordados, y por último la complejidad. Los casos que detienen envíos van antes que las consultas generales, y comunico expectativas a los demás clientes.","hint":"","scenario":{"language":"Bandeja de soporte","text":"A   Consulta general\nB   Fallo con alternativa\nC   Envíos bloqueados para 80 tiendas"},"solution":{"steps":["C · Restaurar envíos","B · Revisar alternativa","A · Atender consulta"]}},{"id":"ops-8-7","group":"support","title":"Operación y on-call","question":"¿Cómo debe un cliente reintentar peticiones fallidas?","answer":"Con timeout en cada llamada, backoff exponencial con tope y jitter, y respetando Retry-After. Solo se deben reintentar operaciones idempotentes o con protección contra duplicados, y errores transitorios (429, 500, 502, 503, 504), no errores de validación.","hint":"","scenario":{"language":"HTTP","text":"HTTP/1.1 429 Too Many Requests\nRetry-After: 30"},"solution":{"steps":["Esperar al menos 30 s","Escalonar los reintentos","Limitar la tasa de envío"]}},{"id":"ops-8-8","group":"support","title":"Operación y on-call","question":"¿Por qué los reintentos pueden empeorar un incidente?","answer":"Porque multiplican la carga sobre un servicio que ya sufre. Si varias capas reintentan por su cuenta, el efecto se multiplica; en el ejemplo del Amazon Builders' Library, la carga sobre la base de datos llega a multiplicarse por 243.","hint":"","scenario":{"steps":["Petición","3 intentos por capa","5 capas"]},"solution":{"language":"Peor caso","text":"3 × 3 × 3 × 3 × 3 = 243 llamadas"}},{"id":"ops-8-9","group":"support","title":"Operación y on-call","question":"¿Cómo sabes si un problema afecta solo a un cliente o a toda la plataforma?","answer":"Compruebo si otros clientes reportan lo mismo, reviso las métricas de tasa de error y latencia, busco el mismo error en otras peticiones y reproduzco con un payload válido en sandbox. Si es general, escalo como incidente de plataforma.","hint":"","scenario":{"steps":["Cliente A falla","¿Caso aislado?","Métricas globales"]},"solution":{"steps":["Comparar clientes","Probar entrada válida","Escalar según alcance"]}},{"id":"ops-9-1","group":"tools","title":"Scripts y automatización","question":"¿Qué tareas automatizarías en un puesto de soporte?","answer":"Las que repito a mano: consultar estados de muchas guías, buscar el mismo mapeo de campos, validar payloads de ejemplo, generar reportes de errores por cliente y preparar peticiones de reproducción. Si hago algo tres veces, lo automatizo y lo agrego al runbook.","hint":"","scenario":{"language":"Registro","text":"40 consultas manuales al día\n2 minutos por consulta"},"solution":{"steps":["Identificar patrón","Automatizar y validar","Medir tiempo ahorrado"]}},{"id":"ops-9-2","group":"tools","title":"Scripts y automatización","question":"Escribe un script que consulte una API con reintentos.","answer":"Este ejemplo limita los intentos de GET y espera entre fallos transitorios. Interpreta Retry-After en segundos. Las excepciones de red se propagan al llamador.","hint":"","scenario":{"language":"HTTP","text":"GET /estado → 503\nGET /estado → 200"},"solution":{"language":"Python","text":"import random\nimport time\nimport requests\n\ndef consultar(url, headers):\n    for intento in range(5):\n        r = requests.get(url, headers=headers, timeout=10)\n        if r.status_code not in (429, 500, 502, 503, 504) or intento == 4:\n            return r\n        delay = r.headers.get(\"Retry-After\", \"\")\n        if delay.isdigit():\n            time.sleep(int(delay))\n        else:\n            time.sleep(random.uniform(0, 2 ** intento))"}},{"id":"ops-9-3","group":"tools","title":"Scripts y automatización","question":"¿Cómo guardarías en un CSV las guías que fallan?","answer":"Recorro la lista, consulto cada una con la función de reintentos y acumulo las que no devuelven 200. Al final escribo el archivo con el módulo csv (columnas: guía y código de estado) para adjuntarlo al caso o revisarlo.","hint":"","scenario":{"language":"Resultados","text":"A 200 · B 404 · C 503"},"solution":{"language":"CSV","text":"guia,estado\nB,404\nC,503"}},{"id":"ops-9-4","group":"tools","title":"Scripts y automatización","question":"¿Qué buenas prácticas sigues al escribir scripts de soporte?","answer":"Nunca dejar secretos en el código (usar variables de entorno), registrar lo que hace, probar primero en sandbox, evitar acciones destructivas o duplicadas, manejar errores con claridad y documentar su uso en el runbook.","hint":"","scenario":{"steps":["Script local","Datos reales","Fallo parcial"]},"solution":{"steps":["Probar en sandbox","Registrar sin secretos","Documentar recuperación"]}},{"id":"ops-10-1","group":"interview","title":"Método STAR y Leadership Principles","question":"¿Cómo estructuro una respuesta comportamental?","answer":"Método STAR: Situación (contexto breve), Tarea (qué te tocaba lograr), Acción (qué hiciste tú, paso a paso: es la parte más larga) y Resultado (con números si puedes). Cada historia dura entre 2 y 3 minutos. Usa \"yo\" al describir tus acciones y cierra con lo que aprendiste. Usa casos reales.","hint":"","scenario":{"steps":["Incidente","Tu intervención","¿Qué cambió?"]},"solution":{"steps":["Situación y tarea","Acciones propias","Resultado medible"]}},{"id":"ops-10-2","group":"interview","title":"Método STAR y Leadership Principles","question":"¿Cuántos Leadership Principles tiene Amazon?","answer":"La página oficial lista 16: Customer Obsession, Ownership, Invent and Simplify, Are Right A Lot, Learn and Be Curious, Hire and Develop the Best, Insist on the Highest Standards, Think Big, Bias for Action, Frugality, Earn Trust, Dive Deep, Have Backbone; Disagree and Commit, Deliver Results, Strive to be Earth's Best Employer, y Success and Scale Bring Broad Responsibility. Para este puesto prepara historias de al menos 8 de ellos.","hint":"","scenario":{"steps":["Principio de liderazgo","Experiencia propia","¿Qué demuestra?"]},"solution":{"steps":["Identificar el principio","Elegir una historia real","Mostrar el resultado"]}},{"id":"ops-10-10","group":"interview","title":"Método STAR y Leadership Principles","question":"Learn and Be Curious: ¿qué aprendiste recientemente por tu cuenta?","answer":"Una tecnología o habilidad que aprendiste sin que te lo exigieran, cómo lo hiciste y dónde la aplicaste.","hint":"","scenario":{"steps":["Tema nuevo","Aprendizaje autónomo","¿Cómo lo demuestras?"]},"solution":{"steps":["Explica motivación","Describe práctica","Muestra aplicación"]}},{"id":"ops-10-13","group":"interview","title":"Método STAR y Leadership Principles","question":"¿Por qué quieres pasar de desarrollo a soporte de integraciones?","answer":"Puedes decir que disfrutas investigar por qué fallan los sistemas, explicar problemas técnicos con claridad y automatizar lo repetitivo, y que tu experiencia como desarrollador fullstack en aplicaciones bancarias y financieras (C#/.NET, SQL Server, Angular y React) te da una base sólida en APIs, bases de datos y depuración en producción. Cierra conectando con el crecimiento desde casos definidos hacia investigaciones complejas, que menciona la oferta.","hint":"","scenario":{"steps":["Desarrollo de software","Soporte de integraciones","¿Qué conecta los roles?"]},"solution":{"steps":["Experiencia técnica","Diagnóstico de incidentes","Valor para el cliente"]}},{"id":"ops-10-14","group":"interview","title":"Método STAR y Leadership Principles","question":"El equipo está distribuido (Costa Rica, Atlanta, Londres). ¿Cómo trabajas así?","answer":"Con comunicación escrita clara y completa, resúmenes que no requieran reuniones adicionales, documentación actualizada en runbooks y handoffs bien estructurados. Valoro la autonomía y pregunto temprano cuando hay dudas.","hint":"","scenario":{"steps":["Costa Rica","Atlanta","Londres"]},"solution":{"steps":["Documentar contexto","Asignar responsable","Confirmar próximo paso"]}},{"id":"ops-10-15","group":"interview","title":"Método STAR y Leadership Principles","question":"¿Cuál es tu mayor debilidad?","answer":"Elige una real y no crítica para el puesto, y muestra lo que haces para mejorarla con acciones concretas ya en marcha (por ejemplo, documentar más o delegar mejor), sin respuestas disfrazadas de virtud.","hint":"","scenario":{"steps":["Dificultad concreta","Situación reciente","¿Qué cambió?"]},"solution":{"steps":["Reconocer impacto","Acción de mejora","Evidencia de progreso"]}},{"id":"ops-11-1","group":"interview","title":"Inglés","question":"Tell me about yourself.","answer":"\"I'm a fullstack developer with [X years] of experience building banking and financial applications using C#, .NET, SQL Server, and Angular or React. In my day-to-day work I [troubleshoot production issues / work with REST APIs / write SQL], and I enjoy finding why systems fail and explaining it clearly. I'm interested in this role because it combines troubleshooting, working with customers, and automating repeated work.\"","hint":"","scenario":{"steps":["Current role","Recent project","Next role"]},"solution":{"steps":["Relevant experience","Concrete achievement","Why this position"]}},{"id":"ops-11-2","group":"interview","title":"Inglés","question":"Explain what an API is to someone who is not technical.","answer":"\"An API is like a waiter in a restaurant. You tell the waiter what you want, the waiter takes your request to the kitchen and brings back the answer. The kitchen is the system, and the menu defines what you are allowed to ask for.\"","hint":"","scenario":{"steps":["Customer","Restaurant","Kitchen"]},"solution":{"steps":["Client request","API forwards request","Service returns data"]}},{"id":"ops-11-3","group":"interview","title":"Inglés","question":"How would you troubleshoot an API returning a 500 error?","answer":"\"First, I would gather the request ID, the time, and the payload. Then I would check whether it fails every time or only for certain inputs. I would search the logs by request ID, try to reproduce it in sandbox, and compare it with a successful request. If the payload is valid and the failure is reproducible, it points to the platform, so I would escalate with the impact, the steps I took, the evidence, and the open question.\"","hint":"","scenario":{"language":"Log","text":"POST /labels 500 req-21"},"solution":{"steps":["Collect request ID","Reproduce safely","Escalate with evidence"]}},{"id":"ops-11-4","group":"interview","title":"Inglés","question":"What is the difference between a 401 and a 403?","answer":"\"A 401 means the server does not know who you are: the token is missing, expired, or invalid. A 403 means the server knows who you are, but you do not have permission to do that action.\"","hint":"","scenario":{"language":"Cases","text":"Expired token / Missing permission"},"solution":{"language":"HTTP","text":"401 → Check authentication\n403 → Check permissions"}},{"id":"ops-11-5","group":"interview","title":"Inglés","question":"What is idempotency and why does it matter?","answer":"\"An operation is idempotent if repeating it has the same effect as doing it once. It matters because networks fail and clients retry. If buying a label is not idempotent, a retry after a timeout could create a duplicate charge, so we use idempotency keys or check the state before retrying.\"","hint":"","scenario":{"steps":["Buy label","Timeout","Retry"]},"solution":{"steps":["Check existing purchase","Reuse supported key","Avoid duplicate charge"]}},{"id":"ops-11-6","group":"interview","title":"Inglés","question":"A customer says their labels fail for some postcodes. What do you do?","answer":"\"I would first suspect a coverage question, not a bug. I would reproduce the request in sandbox with those postcodes and check whether the service appears as ineligible, along with the reason. If it is coverage, I would explain which postcodes are serviceable and which are not. If it is not, I would escalate with the evidence.\"","hint":"","scenario":{"steps":["Postcode A works","Postcode B fails"]},"solution":{"steps":["Compare rates","Inspect eligibility","Explain coverage"]}},{"id":"ops-11-7","group":"interview","title":"Inglés","question":"How do you handle an upset customer?","answer":"\"I acknowledge the problem without making excuses, make sure I understand the impact on their business, and give a clear update with what I know, what I don't know yet, and what I will do next, with a time for the following update. Then I follow through.\"","hint":"","scenario":{"steps":["Missed update","Upset customer"]},"solution":{"steps":["Acknowledge impact","Share facts","Set next update time"]}},{"id":"ops-11-8","group":"interview","title":"Inglés","question":"How would you explain rate limiting to a customer?","answer":"\"The API accepts a limited number of requests per second to keep the service stable for everyone. If you exceed it, you get a 429 response. The fix is to slow down, wait the time indicated, and retry with increasing delays instead of retrying immediately.\"","hint":"","scenario":{"language":"HTTP","text":"429 Too Many Requests"},"solution":{"steps":["Slow down","Respect Retry-After","Resume gradually"]}},{"id":"core-0","group":"fundamentals","title":"Complejidad y estructuras de datos","question":"¿Qué es Big O y en qué se diferencia de Ω y Θ?","answer":"Big O es una cota superior asintótica (el peor caso o \"no peor que\"). Ω es la cota inferior y Θ es la cota ajustada (cuando ambas coinciden). En entrevista, normalmente \"complejidad\" se refiere a Big O del peor caso, aunque conviene mencionar el caso promedio cuando difiere.","hint":"","scenario":{"language":"Función","text":"T(n) = 3n² + 2n"},"solution":{"language":"Cotas","text":"O(n²) superior · Ω(n²) inferior\nΘ(n²) ajustada"}},{"id":"core-1","group":"fundamentals","title":"Complejidad y estructuras de datos","question":"¿Qué complejidad tienen las operaciones comunes?","answer":"Estructura\n\tAcceso\n\tBúsqueda\n\tInserción\n\tBorrado\n\tArreglo\n\tO(1)\n\tO(n)\n\tO(n) (al final O(1) amortizado)\n\tO(n)\n\tLista enlazada\n\tO(n)\n\tO(n)\n\tO(1) si tienes el nodo\n\tO(1) si tienes el nodo\n\tTabla hash\n\tN/A\n\tO(1) prom., O(n) peor\n\tO(1) prom.\n\tO(1) prom.\n\tBST balanceado\n\tN/A\n\tO(log n)\n\tO(log n)\n\tO(log n)\n\tHeap\n\tN/A\n\tO(n)\n\tO(log n)\n\tO(log n) (extraer mín/máx)\n\t¿Qué significa complejidad amortizada?\n Es el costo promedio por operación sobre una secuencia de operaciones. Ejemplo: agregar a un arreglo dinámico es O(1) amortizado, porque aunque a veces hay que duplicar la capacidad y copiar todo (O(n)), eso ocurre tan pocas veces que el promedio es constante.","hint":"","scenario":{"language":"Datos","text":"Buscar 7 en [1,3,5,7,9]"},"solution":{"language":"Ejemplo","text":"Secuencial: 1,3,5,7\nBinaria: 5,7"}},{"id":"core-2","group":"fundamentals","title":"Complejidad y estructuras de datos","question":"¿Arreglo vs lista enlazada? ¿Cuándo usar cada uno?","answer":"El arreglo da acceso O(1) por índice y mejor localidad de caché, pero insertar o borrar en medio es costoso. La lista enlazada permite insertar y borrar en O(1) si ya tienes el nodo, pero el acceso es O(n) y usa memoria extra por los punteros. En la práctica, el arreglo suele ganar por la caché del procesador.","hint":"","scenario":{"steps":["Insertar al inicio","Acceder al elemento 500"]},"solution":{"language":"Comparación","text":"Arreglo: desplazar / acceso directo\nLista simple: enlazar / recorrer"}},{"id":"core-3","group":"fundamentals","title":"Complejidad y estructuras de datos","question":"¿Cómo funciona una tabla hash y cómo se manejan las colisiones?","answer":"Una función hash convierte la llave en un índice de un arreglo de buckets. Cuando dos llaves caen en el mismo bucket (colisión) hay dos estrategias principales:\n                     * Encadenamiento (chaining): cada bucket guarda una lista (o árbol) de elementos.\n                     * Direccionamiento abierto (open addressing): se busca otra casilla libre (linear probing, double hashing).\nEl factor de carga (elementos/buckets) controla el rendimiento: cuando pasa cierto umbral, se hace rehashing a un arreglo más grande.","hint":"","scenario":{"language":"Índices","text":"h(A)=3, h(B)=3"},"solution":{"language":"Encadenamiento","text":"bucket[3] → A → B"}},{"id":"core-4","group":"fundamentals","title":"Complejidad y estructuras de datos","question":"¿Qué es un heap y para qué sirve?","answer":"Es un árbol binario completo que cumple la propiedad de heap (en un min-heap, cada padre es menor o igual que sus hijos). Se usa para colas de prioridad, para obtener los k elementos más grandes o pequeños y en algoritmos como Dijkstra. Insertar y extraer son O(log n), y mirar el mínimo es O(1).","hint":"","scenario":{"language":"Prioridades","text":"7, 2, 5"},"solution":{"language":"Min-heap","text":"    2\n   / \\\n  7   5"}},{"id":"core-5","group":"fundamentals","title":"Complejidad y estructuras de datos","question":"¿Por qué importa que un árbol de búsqueda esté balanceado?","answer":"Un BST sin balancear puede degradarse en una lista (O(n)) si se insertan datos ordenados. Los árboles autobalanceados (AVL, Red-Black) mantienen altura O(log n), garantizando búsqueda, inserción y borrado en O(log n).","hint":"","scenario":{"steps":["Insertar 1,2,3,4,5","Buscar 5"]},"solution":{"language":"Recorrido","text":"Árbol degenerado: 1→2→3→4→5\nBalanceado posible: 3→4→5"}},{"id":"core-6","group":"fundamentals","title":"Algoritmos","question":"¿BFS vs DFS? ¿Cuándo usar cada uno?","answer":"* BFS usa una cola y recorre por niveles. Encuentra el camino más corto en grafos sin pesos. Complejidad O(V + E).\n                     * DFS usa una pila (o recursión) y profundiza antes de retroceder. Sirve para detectar ciclos, orden topológico y componentes conexas. También O(V + E).","hint":"","scenario":{"language":"Árbol","text":"A → B,C\nB → D,E"},"solution":{"language":"Orden","text":"BFS: A B C D E\nDFS preorden: A B D E C"}},{"id":"core-7","group":"fundamentals","title":"Algoritmos","question":"¿Quicksort vs Mergesort?","answer":"* Quicksort: O(n log n) promedio, O(n²) en el peor caso (mal pivote), in-place, no estable.\n                     * Mergesort: O(n log n) siempre, requiere O(n) memoria extra, es estable y funciona bien con listas enlazadas y datos externos.","hint":"","scenario":{"language":"Entrada","text":"[4,1,3,2]"},"solution":{"language":"Primera división","text":"Merge: [4,1] [3,2]\nQuick con pivote 3: [1,2] 3 [4]"}},{"id":"core-8","group":"fundamentals","title":"Algoritmos","question":"¿Cómo funciona Dijkstra y cuáles son sus limitaciones?","answer":"Encuentra los caminos más cortos desde un nodo origen en un grafo con pesos no negativos, expandiendo siempre el nodo con menor distancia conocida (con un min-heap). Complejidad: O((V + E) log V). Con pesos negativos falla; ahí se usa Bellman-Ford (O(V·E)).","hint":"","scenario":{"language":"Grafo","text":"A→B 5 · A→C 1 · C→B 2"},"solution":{"steps":["Iniciar A=0","Visitar C=1","Mejorar B de 5 a 3"]}},{"id":"core-9","group":"fundamentals","title":"Algoritmos","question":"¿Diferencia entre programación dinámica, divide y vencerás y greedy?","answer":"* Divide y vencerás: divide en subproblemas independientes y combina (mergesort).\n                     * Programación dinámica: subproblemas que se traslapan y tienen subestructura óptima; se guardan resultados (memoización o tabulación). Ejemplos: mochila, distancia de edición, Fibonacci.\n                     * Greedy: toma la mejor decisión local en cada paso. Solo es correcto si el problema cumple la propiedad de elección voraz (por ejemplo, Dijkstra, Huffman).","hint":"","scenario":{"language":"Monedas","text":"1, 3, 4 · objetivo 6"},"solution":{"language":"Comparación","text":"Greedy: 4+1+1\nÓptimo por DP: 3+3"}},{"id":"core-10","group":"fundamentals","title":"Programación orientada a objetos","question":"¿Cuáles son los cuatro pilares de la POO?","answer":"* Encapsulamiento: ocultar el estado interno y exponer una interfaz controlada.\n                     * Abstracción: exponer lo esencial y ocultar los detalles.\n                     * Herencia: reutilizar y extender el comportamiento de otra clase.\n                     * Polimorfismo: un mismo mensaje produce comportamientos distintos según el tipo real del objeto.","hint":"","scenario":{"steps":["Figura","Rectángulo y círculo","¿Cómo calcular área?"]},"solution":{"steps":["Interfaz común","Implementaciones propias","Invocar área según tipo"]}},{"id":"core-11","group":"fundamentals","title":"Programación orientada a objetos","question":"¿Composición vs herencia?","answer":"La herencia modela \"es un\" y genera acoplamiento fuerte con la clase base. La composición modela \"tiene un\" y es más flexible, ya que permite cambiar comportamiento en tiempo de ejecución. La recomendación común es preferir composición sobre herencia.","hint":"","scenario":{"steps":["Auto y motor","Auto y vehículo"]},"solution":{"language":"Modelo","text":"Auto tiene un motor → composición\nAuto es un vehículo → herencia"}},{"id":"core-12","group":"fundamentals","title":"Programación orientada a objetos","question":"¿Sobrecarga vs sobreescritura?","answer":"La sobrecarga (overloading) son varios métodos con el mismo nombre y distinta firma, resueltos en compilación. La sobreescritura (overriding) es redefinir un método heredado en la clase hija, resuelto en tiempo de ejecución (polimorfismo).","hint":"","scenario":{"language":"Métodos","text":"Print(int) / Print(string)\nAnimal.Speak() / Dog.Speak()"},"solution":{"language":"Distinción","text":"Firmas distintas → sobrecarga\nRedefinir método virtual → sobrescritura"}},{"id":"core-13","group":"fundamentals","title":"Sistemas operativos","question":"¿Proceso vs hilo?","answer":"Un proceso tiene su propio espacio de memoria y recursos, lo que le da aislamiento pero hace costosa la comunicación (IPC). Los hilos de un mismo proceso comparten memoria, son más ligeros y se comunican fácilmente, pero requieren sincronización para evitar condiciones de carrera.","hint":"","scenario":{"steps":["Proceso","Dos tareas simultáneas"]},"solution":{"language":"Memoria","text":"Hilos: heap compartido, pilas propias\nProcesos: espacios separados"}},{"id":"core-14","group":"fundamentals","title":"Sistemas operativos","question":"¿Qué es un deadlock, cuáles son sus condiciones y cómo se previene?","answer":"Es cuando dos o más hilos esperan indefinidamente recursos que otro retiene. Ocurre solo si se cumplen las cuatro condiciones de Coffman: exclusión mutua, retención y espera, no apropiación y espera circular. Se previene rompiendo una de ellas; la más práctica es adquirir los recursos siempre en el mismo orden. También se usan timeouts y detección de ciclos.","hint":"","scenario":{"language":"Bloqueos","text":"T1 tiene A y espera B\nT2 tiene B y espera A"},"solution":{"steps":["Orden global A antes de B","Solicitar A primero","Evitar espera circular"]}},{"id":"core-15","group":"fundamentals","title":"Sistemas operativos","question":"¿Mutex vs semáforo?","answer":"Un mutex permite que un solo hilo entre a la sección crítica y normalmente solo quien lo bloqueó puede liberarlo. Un semáforo es un contador que permite hasta N accesos concurrentes (por ejemplo, limitar a 5 conexiones).","hint":"","scenario":{"steps":["Un archivo","Tres conexiones","¿Cuántos accesos?"]},"solution":{"language":"Capacidad","text":"Mutex: exclusión mutua\nSemáforo inicial 3: tres permisos"}},{"id":"core-16","group":"fundamentals","title":"Sistemas operativos","question":"¿Qué es una condición de carrera (race condition)?","answer":"Ocurre cuando el resultado depende del orden en que se ejecutan hilos que acceden a un dato compartido sin sincronización. Ejemplo: dos hilos incrementan counter++ a la vez y se pierde una actualización. Se resuelve con locks, operaciones atómicas o estructuras inmutables.","hint":"","scenario":{"steps":["Contador 0","Dos incrementos","Resultado 1"]},"solution":{"language":"Secuencia","text":"A lee 0 · B lee 0\nA escribe 1 · B escribe 1"}},{"id":"core-17","group":"fundamentals","title":"Sistemas operativos","question":"¿Stack vs heap?","answer":"El stack es por hilo, de tamaño limitado, rápido, y guarda variables locales y llamadas a funciones (se libera solo). El heap es compartido, para asignación dinámica, más lento y expuesto a fragmentación; requiere liberación manual o un recolector de basura.","hint":"","scenario":{"steps":["Llamada de función","Objeto compartido"]},"solution":{"language":"Esquema conceptual","text":"Pila: marco con referencia\nHeap: objeto referenciado"}},{"id":"core-18","group":"fundamentals","title":"Sistemas operativos","question":"¿Qué es la memoria virtual y la paginación?","answer":"Cada proceso \"ve\" su propio espacio de direcciones continuo; el SO lo divide en páginas y las mapea a memoria física mediante una tabla de páginas (con ayuda del TLB como caché). Si una página no está en RAM ocurre un page fault y se carga desde disco. Demasiados page faults causan thrashing.","hint":"","scenario":{"steps":["Dirección virtual","Página ausente"]},"solution":{"steps":["Fallo de página","SO carga página válida","Reintentar acceso"]}},{"id":"core-19","group":"fundamentals","title":"Sistemas operativos","question":"¿Qué algoritmos de planificación (scheduling) conoces?","answer":"FCFS (primero en llegar), SJF (trabajo más corto primero), Round Robin (cada proceso recibe un quantum de tiempo), y planificación por prioridades. Cada cambio de proceso implica un context switch con costo.","hint":"","scenario":{"language":"Cola","text":"A=4 ms · B=2 ms"},"solution":{"language":"Round Robin con quantum 2 ms","text":"A 0–2 → B 2–4 → A 4–6"}},{"id":"core-20","group":"fundamentals","title":"Sistemas distribuidos y multicapa","question":"¿Qué es una arquitectura multicapa (n-tier)?","answer":"Separa la aplicación en capas, típicamente presentación, lógica de negocio y datos. Ventajas: cada capa escala y se despliega de forma independiente, hay separación de responsabilidades y es más fácil mantenerla. Desventaja: más saltos de red y latencia.","hint":"","scenario":{"steps":["Formulario","Validar pedido","Persistir datos"]},"solution":{"steps":["Presentación","Lógica de negocio","Acceso a datos"]}},{"id":"core-21","group":"fundamentals","title":"Sistemas distribuidos y multicapa","question":"¿Qué dice el teorema CAP?","answer":"Ante una partición de red (inevitable en un sistema distribuido), debes elegir entre Consistencia (todos ven el mismo dato) y Disponibilidad (el sistema siempre responde). Sistemas CP priorizan correctitud (finanzas); sistemas AP priorizan disponibilidad (catálogos, feeds).","hint":"","scenario":{"steps":["Réplica A","Enlace roto","Réplica B"]},"solution":{"steps":["Partición","Exigir lectura actual","Bloquear lectura sin garantía"]}},{"id":"core-22","group":"fundamentals","title":"Sistemas distribuidos y multicapa","question":"¿Consistencia fuerte vs eventual?","answer":"En la fuerte, tras una escritura, toda lectura ve el dato nuevo. En la eventual, las réplicas convergen con el tiempo, pero pueden devolver datos desactualizados temporalmente; a cambio, ganas disponibilidad y baja latencia.","hint":"","scenario":{"steps":["Escritura v2","Lectura en réplica","Devuelve v1"]},"solution":{"language":"Propagación eventual","text":"Primaria v2 → réplica v1\nSin más cambios → ambas v2"}},{"id":"core-23","group":"fundamentals","title":"Sistemas distribuidos y multicapa","question":"¿Replicación vs particionamiento (sharding)?","answer":"La replicación copia los mismos datos en varios nodos (tolerancia a fallos y escalado de lecturas). El sharding divide los datos entre nodos (escalado de escrituras y almacenamiento). Se suelen combinar. El consistent hashing reduce la reubicación de datos al agregar o quitar nodos.","hint":"","scenario":{"language":"Claves","text":"A B C D"},"solution":{"language":"Distribución","text":"Réplicas: ABCD / ABCD\nShards: AB / CD"}},{"id":"core-24","group":"fundamentals","title":"Sistemas distribuidos y multicapa","question":"¿Cómo se diseña un sistema tolerante a fallos?","answer":"Timeouts, reintentos con backoff exponencial, operaciones idempotentes (repetir no cambia el resultado), circuit breakers, balanceo de carga, colas de mensajes para desacoplar, y redundancia sin puntos únicos de falla.","hint":"","scenario":{"steps":["Nodo principal","Falla de servidor","Clientes esperan"]},"solution":{"steps":["Detectar fallo","Conmutar a réplica apta","Verificar recuperación"]}},{"id":"core-25","group":"sql","title":"Bases de datos relacionales","question":"¿Qué es ACID?","answer":"Atomicidad (todo o nada), Consistencia (se respetan las reglas de integridad), Aislamiento (las transacciones concurrentes no se interfieren) y Durabilidad (lo confirmado no se pierde).","hint":"","scenario":{"language":"Saldos","text":"A=100 · B=0\nTransferir 20"},"solution":{"language":"Transacción","text":"Confirmar → A=80, B=20\nRevertir → A=100, B=0"}},{"id":"core-26","group":"sql","title":"Bases de datos relacionales","question":"¿Qué son las formas normales?","answer":"* 1FN: valores atómicos, sin grupos repetidos.\n                     * 2FN: 1FN y sin dependencias parciales de una llave compuesta.\n                     * 3FN: 2FN y sin dependencias transitivas (los atributos dependen solo de la llave).\nSe desnormaliza a propósito cuando se necesitan lecturas más rápidas.","hint":"","scenario":{"language":"Fila","text":"pedido, cliente_id, nombre_cliente"},"solution":{"language":"Separación","text":"Pedidos(pedido, cliente_id)\nClientes(cliente_id, nombre_cliente)"}},{"id":"core-27","group":"sql","title":"Bases de datos relacionales","question":"¿Cómo funciona un índice y cuándo no conviene?","answer":"Normalmente es un B-Tree que permite búsquedas en O(log n) en lugar de recorrer la tabla. No conviene en tablas pequeñas, columnas de baja selectividad o tablas con muchas escrituras, ya que cada índice se debe actualizar.","hint":"","scenario":{"language":"Consulta","text":"WHERE email = 'a@example.com'"},"solution":{"steps":["Buscar clave en índice","Localizar fila","Comparar coste con escaneo"]}},{"id":"core-28","group":"sql","title":"Bases de datos relacionales","question":"¿Tipos de JOIN?","answer":"INNER (solo coincidencias), LEFT y RIGHT (todas las filas de un lado, con NULL si no hay coincidencia), FULL (todas las filas de ambos lados) y CROSS (producto cartesiano).","hint":"","scenario":{"language":"Tablas","text":"A = {1, 2}\nB = {2, 3}"},"solution":{"language":"Claves","text":"INNER 2 · LEFT 1,2 · RIGHT 2,3\nFULL 1,2,3 · CROSS 4 pares"}},{"id":"core-29","group":"sql","title":"Bases de datos relacionales","question":"¿WHERE vs HAVING?","answer":"WHERE filtra filas antes de agrupar; HAVING filtra grupos después de GROUP BY (por ejemplo, sobre agregados como COUNT(*) > 5).","hint":"","scenario":{"steps":["Filas de ventas","Solo pagadas","Tiendas con más de 5"]},"solution":{"language":"SQL","text":"SELECT tienda FROM ventas\nWHERE pagada = 1\nGROUP BY tienda\nHAVING COUNT(*) > 5"}},{"id":"core-30","group":"fundamentals","title":"Matemáticas de optimización","question":"¿Qué es la programación lineal?","answer":"Es maximizar o minimizar una función objetivo lineal sujeta a restricciones lineales (igualdades o desigualdades). La región factible es un poliedro convexo y, si el óptimo existe, se alcanza en un vértice. Se resuelve con el método Simplex (recorre vértices adyacentes) o con métodos de punto interior.","hint":"","scenario":{"language":"Producción","text":"x + y ≤ 4 · x,y ≥ 0\nmaximizar 3x + 2y"},"solution":{"language":"Vértices","text":"(0,0) → 0 · (0,4) → 8\n(4,0) → 12 máximo"}},{"id":"core-31","group":"fundamentals","title":"Matemáticas de optimización","question":"¿Qué es la dualidad en programación lineal?","answer":"Todo problema (primal) tiene un problema dual asociado. La dualidad débil dice que el valor del dual acota al del primal; la dualidad fuerte dice que en el óptimo ambos valores coinciden. Las variables duales se interpretan como precios sombra: cuánto mejora el objetivo al relajar una restricción en una unidad.","hint":"","scenario":{"language":"Primal","text":"max 3x con 0 ≤ x ≤ 4"},"solution":{"language":"Dual","text":"min 4y con y ≥ 3\nÓptimos: 3 × 4 = 4 × 3 = 12"}},{"id":"core-32","group":"fundamentals","title":"Matemáticas de optimización","question":"¿Programación entera vs lineal?","answer":"En la entera, algunas o todas las variables deben ser enteras (por ejemplo, decisiones sí/no). Es NP-difícil. Se resuelve con branch and bound o cutting planes, usando la relajación lineal como cota.","hint":"","scenario":{"language":"Capacidad","text":"2x ≤ 5 · x ≥ 0\nmaximizar x"},"solution":{"language":"Óptimos","text":"Continuo: x = 2.5\nEntero: x = 2"}},{"id":"core-33","group":"fundamentals","title":"Matemáticas de optimización","question":"¿Qué es la optimización no lineal y qué papel juega la convexidad?","answer":"La función objetivo o las restricciones son no lineales. Si el problema es convexo, todo mínimo local es global, lo que lo hace tratable. En problemas no convexos, los métodos pueden quedar atrapados en mínimos locales.","hint":"","scenario":{"language":"Función","text":"f(x) = (x − 2)²"},"solution":{"language":"Curvatura","text":"f″(x) = 2 > 0\nMínimo global en x = 2"}},{"id":"core-34","group":"fundamentals","title":"Matemáticas de optimización","question":"¿Qué es el descenso de gradiente?","answer":"Método iterativo que actualiza los parámetros en dirección contraria al gradiente: x ← x − α∇f(x), donde α es la tasa de aprendizaje. Si α es muy grande, diverge; si es muy pequeña, converge lento. Variantes: gradiente estocástico, momentum, Adam. El método de Newton usa la segunda derivada (Hessiana) para converger más rápido, con mayor costo por iteración.","hint":"","scenario":{"language":"Función","text":"f(x) = x² · x₀ = 4 · α = 0.1"},"solution":{"language":"Primer paso","text":"Gradiente = 2 × 4 = 8\nx₁ = 4 − 0.1 × 8 = 3.2"}},{"id":"core-35","group":"fundamentals","title":"Matemáticas de optimización","question":"¿Qué son los multiplicadores de Lagrange y las condiciones KKT?","answer":"Los multiplicadores de Lagrange manejan problemas con restricciones de igualdad. Las condiciones KKT generalizan esto a desigualdades y son necesarias para un óptimo (y suficientes si el problema es convexo).","hint":"","scenario":{"language":"Restricción","text":"min x² sujeto a x ≥ 1"},"solution":{"language":"KKT","text":"L = x² + λ(1 − x)\n2x − λ = 0 · λ(1 − x) = 0\nx = 1, λ = 2"}},{"id":"core-36","group":"fundamentals","title":"Matemáticas de optimización","question":"¿Dónde se aplica la optimización en el mundo real?","answer":"Logística y ruteo, asignación de recursos y personal, planificación de inventario, precios, cadena de suministro y entrenamiento de modelos de machine learning. Si en la entrevista mencionas un caso, explica el modelo: variables, función objetivo y restricciones.","hint":"","scenario":{"steps":["Camiones","Pedidos","Rutas posibles"]},"solution":{"steps":["Variables de asignación","Restricciones de capacidad","Minimizar distancia"]}},{"id":"linq","group":"backend","title":"C# y LINQ","question":"¿Cuándo se ejecuta una consulta LINQ con ejecución diferida?","answer":"Normalmente al enumerarla o materializarla, por ejemplo con foreach o ToList(). Con IQueryable, compón filtros antes de materializar para que el proveedor pueda traducirlos a SQL.","hint":"Piensa en la diferencia entre construir la consulta y consumir sus resultados.","scenario":{"language":"C#","text":"var q = db.Orders.Where(o => o.Total > 100);\nvar orders = q.ToList();"},"solution":{"steps":["Where construye la expresión","ToList ejecuta la consulta","Resultados en memoria"]}},{"id":"ngrx","group":"frontend","title":"Estado en Angular","question":"¿Qué problema resuelve NgRx en Angular?","answer":"Centraliza el estado compartido y hace explícitos los cambios mediante acciones. Los reducers calculan el nuevo estado, los selectores lo consultan y los effects coordinan tareas externas. Reserva el store global para estado que realmente necesite compartirse.","hint":"","scenario":{"steps":["Componente A","Estado compartido","Componente B"]},"solution":{"steps":["Acción","Reducer actualiza el estado","Selector alimenta la vista"]}},{"id":"star","group":"interview","title":"Simulacro STAR","question":"Cuéntame de una vez que encontraste la causa raíz de un incidente difícil.","answer":"Usa un caso real. Explica la situación y tu responsabilidad, describe qué evidencias usaste para descartar hipótesis y cierra con la causa raíz, el resultado y una medida para evitar que se repita.","hint":"Menciona evidencias, acciones tuyas y un resultado medible.","scenario":{"steps":["Incidente","Varias hipótesis","¿Cómo contarlo?"]},"solution":{"steps":["Situación y tarea","Acción y evidencia","Resultado medible"]}},{"id":"english","group":"interview","title":"Practice in English","question":"How would you troubleshoot an API returning a 500 error?","answer":"I would gather the request ID, timestamp, and sanitized payload. Next, I would check the scope of the issue, inspect the logs, and try to reproduce it in sandbox. If I need to escalate, I would include the impact, evidence, and open question.","hint":"Scope, evidence, reproduction, escalation.","scenario":{"language":"Log","text":"POST /labels 500 req-21"},"solution":{"steps":["Collect request ID","Reproduce safely","Escalate with evidence"]}}],"releases":[],"version":"68976d1d33181876f861c4315e372b6c4bc7e34b095703e82e67db06d8e331aa"}</script>
+<script>
+'use strict';
+const {groups, cards, releases, version} = JSON.parse(document.getElementById('study-data').textContent);
+const byId = new Map(cards.map(card => [card.id, card]));
+const byGroup = new Map(groups.map(group => [group[0], group]));
+const app = document.getElementById('app');
+const key = 'ensayo-entrevista-v1';
+let state = {};
+let persistenceAvailable = true;
+let timer;
+let session;
+let atHome = false;
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || '{}');
+  if (saved && typeof saved === 'object') state = saved;
+} catch { persistenceAvailable = false; }
+function store(card, status) {
+  state[card.id] = status;
+  try { localStorage.setItem(key, JSON.stringify(state)); }
+  catch { persistenceAvailable = false; }
+}
+const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const normalized = value => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+const label = id => byGroup.get(id)[1];
+const completed = list => list.filter(card => state[card.id] === 'known' || state[card.id] === 'review').length;
+const pending = () => cards.filter(card => state[card.id] === 'review');
+const percent = (a, b) => b ? Math.round(a / b * 100) : 0;
+function shuffled(list) {
+  const result = [...list];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+function preferred(list) { return [...list.filter(card => !state[card.id]), ...list.filter(card => state[card.id])]; }
+function bar(value) {
+  return `<div class="meter" role="progressbar" aria-label="Progreso" aria-valuenow="${value}" aria-valuemin="0" aria-valuemax="100"><span style="width:${value}%"></span></div>`;
+}
+function paint(content, moveFocus = true) {
+  atHome = false;
+  clearInterval(timer);
+  app.innerHTML = content;
+  if (moveFocus) {
+    window.scrollTo(0,0);
+    app.querySelector('h1')?.focus({preventScroll:true});
+  }
+}
+function home(moveFocus = true) {
+  session = null;
+  const total = completed(cards);
+  const review = pending().length;
+  paint(`
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">Preparación para entrevistas técnicas</p>
+        <h1 tabindex="-1">Entrena con casos.</h1>
+        <p>Decide cómo actuarías en un incidente, defiende tu solución y practica lo que te falta en sesiones cortas.</p>
+        <button class="primary" data-action="quick">Empezar un reto <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true"><i class="orbit"></i><i class="orbit two"></i><span class="tile main">[↗]</span><span class="tile small">✓</span><span class="tile third">?</span></div>
+    </section>
+    <section class="section" aria-labelledby="modes-title">
+      <div class="section-head"><h2 id="modes-title">Elige cómo practicar</h2>${releases.length ? '<button class="link" data-action="updates">Ver novedades</button>' : ''}</div>
+      <div class="modes">
+        <button class="card" data-action="quick"><span class="icon orange" aria-hidden="true">◇</span><span class="body"><strong>Retos de decisión</strong><small>5 situaciones con feedback inmediato</small></span><span class="arrow" aria-hidden="true">→</span></button>
+        <button class="card" data-action="flash"><span class="icon violet" aria-hidden="true">◫</span><span class="body"><strong>Tarjetas de estudio</strong><small>Recuerda primero y revela la respuesta</small></span><span class="arrow" aria-hidden="true">→</span></button>
+        <button class="card" data-action="mock"><span class="icon green" aria-hidden="true">◎</span><span class="body"><strong>Simulacro de entrevista</strong><small>Responde en voz alta o por escrito</small></span><span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+      <div class="progress-panel">
+        <div><h3>Tu progreso</h3><p class="subtle">${total} de ${cards.length} practicados · ${review} por repasar</p>${bar(percent(total,cards.length))}</div>
+        <button class="outline" data-action="review" ${review ? '' : 'disabled title="Marca un ejercicio para repasar"'}>Repasar</button>
+      </div>
+      ${persistenceAvailable ? '' : '<p class="subtle">Este navegador solo conservará el progreso mientras la app esté abierta.</p>'}
+    </section>
+    <section class="section" aria-labelledby="topics-title"><div class="section-head"><h2 id="topics-title">Explorar temas</h2>
+      <input class="search" id="search" type="search" placeholder="Buscar un tema o ejercicio" aria-label="Buscar un tema o ejercicio"></div>
+      <div class="topics" id="topics">${groups.map(([id,name,detail,color,icon]) => {
+        const list = cards.filter(card => card.group === id);
+        return `<button class="card" data-action="topic" data-id="${id}"><span class="icon ${color}" aria-hidden="true">${icon}</span><span class="body"><strong>${esc(name)}</strong><small>${esc(detail)}</small><small>${completed(list)} / ${list.length} practicados</small></span></button>`;
+      }).join('')}</div><div class="results" id="results" hidden></div>
+    </section>`, moveFocus);
+  document.getElementById('search').addEventListener('input', showSearch);
+  atHome = true;
+}
+function listButtons(list, topic = '') {
+  return list.map(card => `<button class="card" data-action="single" data-id="${card.id}" data-topic="${topic}"><span class="body"><strong>${esc(card.title || card.question)}</strong><small>${esc(card.title ? card.question : label(card.group))}</small></span><span class="arrow" aria-hidden="true">→</span></button>`).join('');
+}
+function showSearch(event) {
+  const query = normalized(event.target.value.trim());
+  const results = document.getElementById('results');
+  document.getElementById('topics').hidden = Boolean(query);
+  results.hidden = !query;
+  if (!query) return;
+  const matches = cards.filter(card => normalized([label(card.group), card.title, card.question, card.answer].join(' ')).includes(query));
+  results.innerHTML = matches.length ? listButtons(matches) : '<p class="filter-empty">No hay ejercicios que coincidan con la búsqueda.</p>';
+}
+function showTopic(id) {
+  const list = cards.filter(card => card.group === id);
+  const decisions = list.filter(card => card.choices);
+  paint(`<section class="study"><button class="link return" data-action="home">← Inicio</button><h1 class="section-title" tabindex="-1">${esc(label(id))}</h1>
+    <p class="subtle">${completed(list)} de ${list.length} practicados</p><div class="topic-controls">
+    <button class="primary" data-action="topic-flash" data-id="${id}">Practicar tarjetas</button>
+    ${decisions.length ? `<button class="outline" data-action="topic-decisions" data-id="${id}">Resolver retos</button>` : ''}
+    </div><div class="results">${listButtons(list, id)}</div></section>`);
+}
+function start(mode, list, title, topic = '') {
+  if (!list.length) return;
+  session = {mode, list, title, topic, index:0, results:[], draft:'', revealed:false, hinted:false, selected:null, options:[], begin:Date.now(), elapsed:0};
+  prepareCard();
+  renderCard();
+}
+function prepareCard() {
+  const card = session.list[session.index];
+  session.options = card.choices ? shuffled(card.choices.map((_, index) => index)) : [];
+  session.revealed = false;
+  session.selected = null;
+  session.hinted = false;
+  session.draft = '';
+  session.begin = Date.now();
+  session.elapsed = 0;
+}
+function renderExample(example, caption) {
+  if (!example) return '';
+  const content = example.steps
+    ? '<ol>' + example.steps.map(step => '<li>' + esc(step) + '</li>').join('') + '</ol>'
+    : '<pre><code>' + esc(example.text) + '</code></pre>';
+  const title = example.language ? caption + ' · ' + example.language : caption;
+  return '<figure class="example"><figcaption>' + esc(title) + '</figcaption>' + content + '</figure>';
+}
+
+function renderCard({focus = true, feedback = false} = {}) {
+  const s = session;
+  const card = s.list[s.index];
+  const choiceMode = Boolean(card.choices) && (s.mode === 'decision' || s.mode === 'single' || s.mode === 'review');
+  const reviewed = s.selected !== null;
+  const answerVisible = reviewed || s.revealed;
+  const back = s.topic ? `data-action="topic" data-id="${s.topic}"` : 'data-action="home"';
+  const choices = choiceMode ? `<div class="choices">${s.options.map((index, pos) => {
+    const style = reviewed ? (index === 0 ? ' correct' : index === s.selected ? ' wrong' : '') : '';
+    return `<button class="choice${style}" data-action="choice" data-id="${index}" ${reviewed ? 'disabled' : ''}><b aria-hidden="true">${'ABC'[pos]}</b>${esc(card.choices[index])}${reviewed && index === 0 ? '<span class="subtle">✓</span>' : ''}</button>`;
+  }).join('')}</div>` : '';
+  const mock = s.mode === 'mock';
+  const draft = mock ? `<label for="draft" class="subtle">Tu respuesta (opcional)</label><textarea class="notes" id="draft" ${s.revealed ? 'readonly' : ''} placeholder="Escribe ideas o responde en voz alta…">${esc(s.draft)}</textarea>` : '';
+  const explanation = answerVisible ? `<div id="feedback" class="feedback ${reviewed ? s.selected === 0 ? 'good' : 'review' : ''}" tabindex="-1"><h2>${reviewed ? s.selected === 0 ? 'Buena decisión' : 'Punto para repasar' : 'Respuesta de referencia'}</h2><p class="${card.answer.length > 800 ? 'long' : ''}">${esc(card.answer)}</p>${renderExample(card.solution, "Solución")}</div>` : '';
+  const hint = s.hinted ? `<div class="hint" id="hint" tabindex="-1">${esc(card.hint || (card.title ? 'Enfoca la respuesta en ' + card.title + '. Da una razón y un ejemplo.' : 'Formula una idea principal y apóyala con un ejemplo concreto.'))}</div>` : '';
+  const actions = reviewed
+    ? '<button class="primary" data-action="next">Continuar →</button>'
+    : s.revealed
+      ? '<button class="secondary" data-action="rate" data-id="review">Necesito repasar</button><button class="primary" data-action="rate" data-id="known">Lo recordé</button>'
+      : `${!s.hinted ? '<button class="outline" data-action="hint">Ver pista</button>' : ''}${!choiceMode ? '<button class="primary" data-action="reveal">Mostrar respuesta</button>' : ''}`;
+  paint(`<section class="study"><button class="link return" ${back}>← ${s.topic ? 'Volver al tema' : 'Inicio'}</button>
+    <div class="study-top"><span>${esc(s.title)} · Ejercicio ${s.index + 1} de ${s.list.length}</span>${mock ? '<span id="clock" aria-label="Tiempo transcurrido"></span>' : ''}</div>${bar(percent(s.results.length,s.list.length))}
+    <div class="study-card"><p class="eyebrow">${esc(label(card.group))}</p><h1 tabindex="-1">${esc(card.question)}</h1>${renderExample(card.scenario, "Caso")}${choices}${draft}${hint}${explanation}
+    <div class="action-row">${actions}${!answerVisible ? '<span class="spacer"></span><button class="link" data-action="skip">Saltar</button>' : ''}</div></div></section>`, focus);
+  document.getElementById('draft')?.addEventListener('input', event => { s.draft = event.target.value; });
+  if (mock) {
+    const tick = () => {
+      const seconds = s.revealed ? s.elapsed : Math.floor((Date.now() - s.begin) / 1000);
+      document.getElementById('clock').textContent = `Tiempo ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`;
+    };
+    tick();
+    if (!s.revealed) timer = setInterval(tick, 1000);
+  }
+  if (feedback) {
+    const detail = document.getElementById(answerVisible ? 'feedback' : 'hint');
+    detail.focus({preventScroll: true});
+    detail.scrollIntoView({block: 'start'});
+  }
+}
+function advance(status) {
+  const card = session.list[session.index];
+  if (status !== 'skip') store(card, status);
+  session.results.push({card, status});
+  session.index++;
+  if (session.index === session.list.length) return summary();
+  prepareCard();
+  renderCard();
+}
+function summary() {
+  const {results, topic} = session;
+  const review = results.filter(item => item.status === 'review').map(item => item.card);
+  const known = results.filter(item => item.status === 'known').length;
+  const skip = results.filter(item => item.status === 'skip').length;
+  paint(`<section class="study"><div class="study-card summary"><h1 tabindex="-1">Sesión terminada</h1>
+    <p class="score">${known} de ${results.length}</p><p>${session.mode === 'decision' ? 'Decisiones acertadas' : 'Respuestas recordadas o acertadas'} · ${review.length} para repasar · ${skip} saltadas</p>
+    ${review.length ? `<div class="section"><h2>Para repasar</h2><div class="results">${listButtons(review)}</div></div>` : ''}
+    <div class="action-row">${review.length ? '<button class="primary" data-action="retry">Repasar esta sesión</button>' : ''}<button class="${review.length ? 'secondary' : 'primary'}" ${topic ? `data-action="topic" data-id="${topic}"` : 'data-action="home"'}>${topic ? 'Volver al tema' : 'Volver al inicio'}</button></div></div></section>`);
+}
+document.getElementById('home').addEventListener('click', () => home());
+app.addEventListener('click', event => {
+  const button = event.target.closest('button[data-action]');
+  if (!button || button.disabled) return;
+  const {action, id} = button.dataset;
+  const groupCards = () => cards.filter(card => card.group === id);
+  switch (action) {
+    case 'home': home(); break;
+    case 'quick': start('decision', preferred(cards.filter(card => card.choices)).slice(0,5), 'Retos de decisión'); break;
+    case 'flash': start('flash', preferred(shuffled(cards.filter(card => !card.choices))).slice(0,8), 'Tarjetas de estudio'); break;
+    case 'mock': {
+      const bank = [group => group !== 'interview', group => group === 'interview', group => group === 'support' || group === 'shipping'];
+      const picks = [];
+      for (const match of bank) {
+        const options = preferred(shuffled(cards.filter(card => !card.choices && match(card.group) && !picks.includes(card))));
+        if (options.length) picks.push(options[0]);
+      }
+      start('mock', picks, 'Simulacro de entrevista'); break;
+    }
+    case 'review': start('review', pending().slice(0,8), 'Repaso'); break;
+    case 'topic': showTopic(id); break;
+    case 'topic-flash': start('flash', preferred(groupCards()).slice(0,8), 'Tarjetas de estudio', id); break;
+    case 'topic-decisions': start('decision', preferred(groupCards().filter(card => card.choices)).slice(0,5), 'Retos de decisión', id); break;
+    case 'single': start('single', [byId.get(id)], 'Práctica individual', button.dataset.topic); break;
+    case 'choice':
+      if (session.selected === null) {
+        session.selected = Number(id);
+        store(session.list[session.index], session.selected === 0 ? 'known' : 'review');
+        renderCard({focus:false, feedback:true});
+      }
+      break;
+    case 'next': advance(session.selected === 0 ? 'known' : 'review'); break;
+    case 'rate': advance(id); break;
+    case 'skip': advance('skip'); break;
+    case 'hint': session.hinted = true; renderCard({focus:false, feedback:true}); break;
+    case 'reveal':
+      session.elapsed = Math.floor((Date.now() - session.begin) / 1000);
+      session.revealed = true; renderCard({focus:false, feedback:true}); break;
+    case 'retry': start('review', session.results.filter(item => item.status === 'review').map(item => item.card), 'Repaso'); break;
+  }
+});
+home(false);
+
+const updatesDialog = document.getElementById('updates');
+const releaseKey = 'ensayo-ultima-novedad-v1';
+const latestRelease = releases.at(-1);
+
+function seenRelease() {
+  try { return localStorage.getItem(releaseKey); }
+  catch { return null; }
+}
+
+function displayUpdates(history) {
+  const topics = new Map();
+  for (const release of history) {
+    for (const topic of release.topics) {
+      const previous = topics.get(topic.id) || { added: 0, updated: 0, removed: 0, newTopic: false };
+      topics.set(topic.id, {
+        name: topic.name,
+        newTopic: previous.newTopic || topic.newTopic,
+        added: previous.added + topic.added,
+        updated: previous.updated + topic.updated,
+        removed: previous.removed + topic.removed,
+      });
+    }
+  }
+  document.getElementById('updates-title').textContent = [...topics.values()].some((topic) => topic.added)
+    ? 'Hay contenido nuevo en la guía'
+    : 'La guía se actualizó';
+  document.getElementById('updates-description').textContent = 'Estos temas cambiaron después de revisar el documento.';
+  const items = [...topics.values()].map((topic) => {
+    const item = document.createElement('li');
+    const name = document.createElement('strong');
+    name.textContent = topic.newTopic ? `${topic.name} (tema nuevo)` : topic.name;
+    const details = document.createElement('span');
+    const counts = [
+      topic.added && `${topic.added} ${topic.added === 1 ? 'nuevo' : 'nuevos'}`,
+      topic.updated && `${topic.updated} ${topic.updated === 1 ? 'actualizado' : 'actualizados'}`,
+      topic.removed && `${topic.removed} ${topic.removed === 1 ? 'retirado' : 'retirados'}`,
+    ].filter(Boolean);
+    details.textContent = counts.join(' · ');
+    item.append(name, details);
+    return item;
+  });
+  document.getElementById('updates-topics').replaceChildren(...items);
+  updatesDialog.showModal();
+}
+
+updatesDialog.addEventListener('close', () => {
+  if (!latestRelease) return;
+  try { localStorage.setItem(releaseKey, latestRelease.id); }
+  catch { /* Keep the dialog available when browser storage is disabled. */ }
+});
+
+app.addEventListener('click', (event) => {
+  if (latestRelease && event.target.closest('[data-action="updates"]')) displayUpdates([latestRelease]);
+});
+
+if (latestRelease) {
+  const seen = seenRelease();
+  if (seen !== latestRelease.id) {
+    const index = releases.findIndex((release) => release.id === seen);
+    displayUpdates(index === -1 ? [latestRelease] : releases.slice(index + 1));
+  }
+}
+
+if (/^https?:$/.test(location.protocol)) {
+  let checking = false;
+  const canRefresh = () => !document.hidden && atHome && !updatesDialog.open && !document.getElementById('search')?.value;
+  async function checkForBuild() {
+    if (checking || !canRefresh()) return;
+    checking = true;
+    try {
+      const response = await fetch('./study-version.json', { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+      if (response.ok) {
+        const next = await response.json();
+        if (/^[a-f\d]{64}$/.test(next.version) && next.version !== version && canRefresh()) location.reload();
+      }
+    } catch { /* Keep the current build usable while the server is unavailable. */ }
+    finally { checking = false; }
+  }
+  window.setInterval(checkForBuild, 60000);
+  document.addEventListener('visibilitychange', checkForBuild);
+}
+</script>
+</body>
+</html>
